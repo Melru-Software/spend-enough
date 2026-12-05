@@ -85,8 +85,8 @@
   .fine a:hover { text-decoration-thickness: 2px; }
 
   .live { position: relative; }
-  .who { font-family: var(--serif); font-size: 19px; line-height: 1.35; color: var(--ink-soft); margin-bottom: 8px; }
-  @media (max-width: 520px) { .who { font-size: 17px; } }
+  .who { font-family: var(--serif); font-size: 21px; line-height: 1.35; color: var(--ink); margin-bottom: 10px; max-width: 30em; text-wrap: balance; }
+  @media (max-width: 520px) { .who { font-size: 18px; } }
   .control label output { font: inherit; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .figure { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .figure { gap: 10px 18px; }
@@ -248,10 +248,10 @@
     </div>
 
     <figure class="live" role="group" aria-label="A live example plan: yearly spending and the range of outcomes">
-      <div class="who">A retired couple, 68 and 66, with $800,000 saved</div>
+      <div class="who">How much can a retired couple, 68 and 66, with $800,000 saved, afford to spend each year?</div>
       <div class="figure">
         <div class="big"><span id="maxv">$74,000</span><em>a year</em></div>
-        <div class="cap">is what they could spend and still make it to 100 in all <b><span id="tot">68</span></b> stretches of the market since 1926.</div>
+        <div class="cap">and still make it to 100 in all <b><span id="tot">68</span></b> stretches of the market since 1926.</div>
       </div>
       <p class="verdict" id="verdict">They spend $48,000 now. In the middle outcome, their savings grow to <b>$1.7M</b> by 100.</p>
       <p class="sr-only" id="result-live" aria-live="polite" aria-atomic="true"></p>
