@@ -2117,6 +2117,7 @@ window.finishOnboarding = function() {
 };
 
 window.loadSample = function() {
+  track('tried_sample');
   state = JSON.parse(JSON.stringify(SAMPLE_STATE));
   activeView = 'dashboard';
   maxSpendStale = true; spendingLevelsStale = true;
@@ -2132,6 +2133,22 @@ function runPendingScenario() {
 }
 
 window.goToOnboarding = function() { activeView = 'onboarding'; render(); };
+
+// Counted once per page load: the first time someone types or picks anything in the setup
+// form. Paired with ran_model, it shows whether people start the form and where they stop.
+// Only the event name is sent, never what was typed.
+(function () {
+  var started = false;
+  function onSetupInput(e) {
+    if (started || !e.target || !e.target.closest || !e.target.closest('.onboarding')) return;
+    started = true;
+    track('started_setup');
+    document.removeEventListener('input', onSetupInput, true);
+    document.removeEventListener('change', onSetupInput, true);
+  }
+  document.addEventListener('input', onSetupInput, true);
+  document.addEventListener('change', onSetupInput, true);
+})();
 window.resetToDefaults = function() {
   if (confirm('Reset to your starting values?')) { state = withDefaults(baselineState); maxSpendStale = true; spendingLevelsStale = true; render(); }
 };

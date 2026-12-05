@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!--
-  Landing page. Plain HTML and CSS; the chart in the hero runs the real engine (engine.js) on the
-  sample household, with Chart.js from the CDN. Public deployment values come from config.js.
+  Landing page. Plain HTML and CSS; the chart in the hero runs the real engine (engine.js) on a
+  retired couple defined in the hero script below (not the app's SAMPLE_STATE), with Chart.js from the CDN. Public deployment values come from config.js.
 -->
 <title>Spend Enough. Are you spending enough for the life you want?</title>
 <meta name="description" content="Or holding back because the future feels unknowable? Make it a bit more known. Enter what you have, change one decision, and see the range of where it leads next to the version where you didn't. Free to try, no account, your numbers stay on your device." />
@@ -246,21 +246,21 @@
 
     <figure class="live" role="group" aria-label="A live example plan: yearly spending and the range of outcomes">
       <div class="figure">
-        <div class="big"><output id="spv" for="sp">$86,000</output><em>a year</em></div>
-        <div class="cap">and this plan lasts to age 100 in <b><span id="ok">45</span> of <span id="tot">45</span></b> stretches of the market since 1926.</div>
+        <div class="big"><output id="spv" for="sp">$56,000</output><em>a year</em></div>
+        <div class="cap">and this plan lasts to age 100 in <b><span id="ok">68</span> of <span id="tot">68</span></b> stretches of the market since 1926.</div>
       </div>
-      <p class="verdict" id="verdict">It lasts through every stretch, whichever year it starts in. In the middle outcome, <b>$3.0M</b> is still there at 100.</p>
+      <p class="verdict" id="verdict">It lasts through every stretch, whichever year it starts in. In the middle outcome, <b>$1.0M</b> is still there at 100.</p>
       <p class="sr-only" id="result-live" aria-live="polite" aria-atomic="true"></p>
       <div class="chartbox">
-        <canvas id="c" role="img" aria-label="The plan's portfolio from age 45 to 100 across every market stretch since 1926: a shaded range, the middle outcome as a line, and a dashed line for spending $10,000 more a year." aria-describedby="key sp-hint"></canvas>
+        <canvas id="c" role="img" aria-label="The plan's portfolio from age 68 to 100 across every market stretch since 1926: a shaded range, the middle outcome as a line, and a dashed line for spending $10,000 more a year." aria-describedby="key sp-hint"></canvas>
       </div>
       <p class="key" id="key">Lighter band: the worst tenth to the best tenth of outcomes. Darker band: the middle half. Solid line: the middle outcome. Dashed line: the same plan spending $10,000 more a year.</p>
       <p class="dash-key">The dashed line is the same plan spending $10,000 more a year.</p>
       <p class="method">In today's dollars. US stocks and 10-year Treasuries, every starting year since 1926.</p>
       <div class="control">
         <label for="sp">Total yearly spending</label>
-        <input id="sp" type="range" min="66000" max="126000" step="2000" value="86000" aria-describedby="sp-hint">
-        <div class="hint" id="sp-hint">An example: a couple, 45 and 44, with $300,000 saved, $120,000 a year coming in between them, and a $2,000 a month mortgage they pay off at 62, the year they both retire. Move the spending to see a new chart.</div>
+        <input id="sp" type="range" min="40000" max="100000" step="2000" value="56000" aria-describedby="sp-hint">
+        <div class="hint" id="sp-hint">An example: a retired couple, 68 and 66, with $800,000 saved, $42,000 a year of Social Security between them, and the house paid off. They spend $56,000 a year. Move the spending to see how much more they could live on.</div>
       </div>
     </figure>
   </section>
@@ -391,7 +391,17 @@
 <script>
 (function () {
   'use strict';
-  var base = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), SAMPLE_STATE);
+  // The hero's own example: a retired couple who could spend more than they do. Kept here
+  // rather than in engine.js so the app's SAMPLE_STATE (and the tests) stay as they are.
+  var base = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), {
+    age: 68, partnerAge: 66, hasPartner: true,
+    portfolio: 800000, slowDownAge: 200,
+    housingType: 'none', housing: 0,
+    yourIncome: 0, yourStopWorkAge: 68, partnerIncome: 0, partnerStopWorkAge: 66,
+    ssStartAge: 67, yourSSAmount: 26000, partnerSSAmount: 16000,
+    simMode: 'historical',
+    accountsEnabled: true, accounts: { traditional: 550000, roth: 80000, taxable: 170000 },
+  });
   var css = getComputedStyle(document.documentElement);
   var tok = function (n) { return css.getPropertyValue(n).trim(); };
   var money = function (v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'k' : '$' + Math.round(v); };
@@ -399,11 +409,11 @@
 
   var chart = null;
   function run(spending) {
-    var s = Object.assign({}, base, { spending: spending - base.housing });
+    var s = Object.assign({}, base, { spending: spending - base.housing, lateSpending: spending - base.housing });
     var r = runForState(s);
     var p = r.percentiles;
     // the same plan, spending $10,000 more a year: the dashed line
-    var r2 = runForState(Object.assign({}, base, { spending: spending + 10000 - base.housing }));
+    var r2 = runForState(Object.assign({}, base, { spending: spending + 10000 - base.housing, lateSpending: spending + 10000 - base.housing }));
     var p2 = r2.percentiles;
     var labels = p.map(function (x) { return x.age; });
     document.getElementById('ok').textContent = r.successCount;
@@ -454,13 +464,6 @@
       var narrow = ch.width < 560;   // on a phone, the written key below the chart does the explaining
       c.save();
       c.font = 'italic 14px ' + tok('--serif'); c.fillStyle = tok('--rust'); c.strokeStyle = tok('--rust'); c.lineWidth = 1.3; c.lineCap = 'round';
-      // the dashed line at 62, with its note under the axis
-      var x62 = px(62);
-      if (x62 > 0) {
-        c.save(); c.strokeStyle = 'rgba(160,74,40,0.4)'; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(x62, ys.top); c.lineTo(x62, ys.bottom); c.stroke(); c.restore();
-        note(c, ['retire and pay off', 'the house at 62'], x62 + 46, ys.bottom - 34, 'left');
-        arrow(c, x62 + 42, ys.bottom - 30, x62 + 2, ys.bottom - 8);
-      }
       // the band: point at the top edge of the shaded range around age 78
       var i78 = labels.indexOf(78);
       if (i78 > 0 && !narrow) {
@@ -486,7 +489,7 @@
         onResize: function (c, size) { var t = size.width < 560 ? 14 : 58; if (c.options.layout.padding.top !== t) { c.options.layout.padding.top = t; c.update('none'); } },
         plugins: { legend: { display: false }, tooltip: { enabled: false } },
         scales: {
-          x: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, autoSkip: false, callback: function (v, i) { var a = labels[i]; return [45, 50, 62, 70, 80, 90, 100].indexOf(a) >= 0 ? a : null; } }, border: { color: tok('--line') } },
+          x: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, autoSkip: false, callback: function (v, i) { var a = labels[i]; return [68, 80, 90, 100].indexOf(a) >= 0 ? a : null; } }, border: { color: tok('--line') } },
           y: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, callback: function (v) { return money(v); }, maxTicksLimit: 6 }, border: { display: false }, beginAtZero: true }
         }
       }
