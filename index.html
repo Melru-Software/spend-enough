@@ -416,12 +416,17 @@
   var maxSpend = 40000;
   for (var m = 40000; m <= 120000; m += 1000) { if (runForState(spendAt(m)).failureCount === 0) maxSpend = m; else break; }
   var rMax = runForState(spendAt(maxSpend));
+  // One fixed scale for the whole slider, so moving it shows the lines rise and fall instead
+  // of the axis rescaling under them: the top of the range at the lowest spending, rounded up.
+  var sliderMin = +document.getElementById('sp').min;
+  var yTop = Math.max.apply(null, runForState(spendAt(sliderMin)).percentiles.map(function (x) { return x.p90; }));
+  yTop = Math.ceil(yTop / 1e6) * 1e6;
   document.getElementById('maxv').textContent = '$' + maxSpend.toLocaleString('en-US');
   document.querySelectorAll('.maxk').forEach(function (el) { el.textContent = '$' + maxSpend.toLocaleString('en-US'); });
 
-  var chart = null;
+  var chart = null, demo = null;
   function run(spending) {
-    var r = runForState(spendAt(spending));
+    var r = run.cache[spending] || (run.cache[spending] = runForState(spendAt(spending)));
     var p = r.percentiles;
     // the dashed line: the most they could spend and still last through every stretch
     var p2 = rMax.percentiles;
@@ -440,7 +445,7 @@
     v.innerHTML = lead + tail;
     // Screen readers hear the whole result once per change, not on every tick of the slider.
     clearTimeout(run.say);
-    run.say = setTimeout(function () { if (live) live.textContent = v.textContent; }, 600);
+    if (!(demo && demo.on)) run.say = setTimeout(function () { if (live) live.textContent = v.textContent; }, 600);
 
     var data = {
       labels: labels,
@@ -453,7 +458,7 @@
         { data: p2.map(function (x) { return x.p50; }), borderColor: tok('--mute'), borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0, fill: false, tension: 0.15 }
       ]
     };
-    if (chart) { chart.data = data; chart.update('none'); return; }
+    if (chart) { chart.data = data; if (chart.options.animation) chart.update(); else chart.update('none'); return; }
     // Notes drawn from the data itself, so each arrow lands on the thing it names.
     function arrow(c, x1, y1, x2, y2) {
       var mx = (x1 + x2) / 2 + (y2 - y1) * 0.25, my = (y1 + y2) / 2 - (x2 - x1) * 0.25;
@@ -505,7 +510,7 @@
         plugins: { legend: { display: false }, tooltip: { enabled: false } },
         scales: {
           x: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, autoSkip: false, callback: function (v, i) { var a = labels[i]; return [68, 80, 90, 100].indexOf(a) >= 0 ? a : null; } }, border: { color: tok('--line') } },
-          y: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, callback: function (v) { return money(v); }, maxTicksLimit: 6 }, border: { display: false }, beginAtZero: true }
+          y: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, callback: function (v) { return money(v); }, maxTicksLimit: 6 }, border: { display: false }, beginAtZero: true, max: yTop }
         }
       }
     });
@@ -515,7 +520,54 @@
   sp.addEventListener('input', function () { out.textContent = full(+sp.value); valuetext(); run(+sp.value); });
   out.textContent = full(+sp.value);
   valuetext();
+  run.cache = {};
   run(+sp.value);
+
+  // A short demo the first time the chart comes into view: the slider glides from what they
+  // spend now up to the most they could spend, holds, and comes back, with the chart and the
+  // sentence following along. Touching, clicking or keying on the slider stops it for good.
+  // Skipped for visitors who ask for reduced motion.
+  demo = { on: false, stopped: false, timer: null };
+  function setSpend(v) { sp.value = v; out.textContent = full(v); valuetext(); run(v); }
+  function stopDemo() {
+    if (demo.stopped) return;
+    demo.stopped = true; demo.on = false; clearTimeout(demo.timer);
+    if (chart) chart.options.animation = false;
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (ev) { sp.addEventListener(ev, stopDemo, { passive: true }); });
+  var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  function glide(from, to, ms, done) {
+    var step = +sp.step || 2000, n = Math.round(Math.abs(to - from) / step), dir = to > from ? step : -step, i = 0;
+    if (n === 0) { done(); return; }
+    (function tick() {
+      if (demo.stopped) return;
+      var wait = ms * (ease((i + 1) / n) - ease(i / n));
+      if (chart) chart.options.animation = { duration: Math.max(60, wait), easing: 'linear' };
+      i++; setSpend(from + dir * i);
+      demo.timer = setTimeout(i < n ? tick : done, wait);
+    })();
+  }
+  function playDemo() {
+    if (demo.on || demo.stopped) return;
+    demo.on = true;
+    var start = +sp.value, min = +sp.min, step = +sp.step || 2000;
+    var top = Math.min(+sp.max, min + Math.floor((maxSpend - min) / step) * step);
+    demo.timer = setTimeout(function () {
+      glide(start, top, 2600, function () {
+        demo.timer = setTimeout(function () {
+          glide(top, start, 1800, function () { demo.on = false; demo.stopped = true; if (chart) chart.options.animation = false; });
+        }, 1600);
+      });
+    }, 900);
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fig = document.querySelector('figure.live');
+  if (!reduce && fig && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); playDemo(); }
+    }, { threshold: 0.6 });
+    io.observe(fig);
+  }
 })();
 </script>
 
