@@ -454,18 +454,18 @@
 
   function run(spending) {
     var p = pctsAt(spending);
-    // The words follow the nearest slider step, and hold still while the demo is moving.
-    var vs = Math.round(spending / 2000) * 2000;
+    // Counts of stretches come from the nearest $1,000 result; the dollar amounts in the
+    // sentence follow the blended line, so they count along smoothly while the demo moves.
+    var vs = Math.round(spending / 1000) * 1000;
     var r = resultAt(vs);
     // the dashed line: the most they could spend and still last through every stretch
     var p2 = rMax.percentiles;
     var labels = p.map(function (x) { return x.age; });
     document.getElementById('tot').textContent = r.totalPeriods;
-    var last = r.percentiles[r.percentiles.length - 1];
+    var last = p[p.length - 1];
     var v = document.getElementById('verdict');
     var live = document.getElementById('result-live');
-    if (demo && demo.moving) { drawChart(); return; }
-    var lead = vs === ACTUAL ? 'They spend ' + full(ACTUAL) + ' now.' : 'Spending ' + full(spending) + ' a year,';
+    var lead = vs === ACTUAL ? 'They spend ' + full(ACTUAL) + ' now.' : 'Spending ' + full(vs) + ' a year,';
     var grows = last.p50 > base.portfolio;
     var middle = grows ? 'their savings grow to <b>' + money(last.p50) + '</b> by 100' : '<b>' + money(last.p50) + '</b> is still there at 100';
     var tail;
