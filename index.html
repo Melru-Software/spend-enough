@@ -85,6 +85,8 @@
   .fine a:hover { text-decoration-thickness: 2px; }
 
   .live { position: relative; }
+  .who { font-size: 15px; font-weight: 600; color: var(--mute); margin-bottom: 10px; }
+  .control label output { font: inherit; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .figure { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
   .figure { gap: 10px 18px; }
   .figure .big { font-family: var(--serif); font-weight: 400; font-size: clamp(50px, 5.4vw, 76px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
@@ -245,22 +247,23 @@
     </div>
 
     <figure class="live" role="group" aria-label="A live example plan: yearly spending and the range of outcomes">
+      <div class="who">A retired couple, 68 and 66, with $800,000 saved</div>
       <div class="figure">
-        <div class="big"><output id="spv" for="sp">$56,000</output><em>a year</em></div>
-        <div class="cap">and this plan lasts to age 100 in <b><span id="ok">68</span> of <span id="tot">68</span></b> stretches of the market since 1926.</div>
+        <div class="big"><span id="maxv">$74,000</span><em>a year</em></div>
+        <div class="cap">is what they could spend and still make it to 100 in all <b><span id="tot">68</span></b> stretches of the market since 1926.</div>
       </div>
-      <p class="verdict" id="verdict">It lasts through every stretch, whichever year it starts in. In the middle outcome, <b>$1.0M</b> is still there at 100.</p>
+      <p class="verdict" id="verdict">They spend $48,000 now. In the middle outcome, their savings grow to <b>$1.7M</b> by 100.</p>
       <p class="sr-only" id="result-live" aria-live="polite" aria-atomic="true"></p>
       <div class="chartbox">
-        <canvas id="c" role="img" aria-label="The plan's portfolio from age 68 to 100 across every market stretch since 1926: a shaded range, the middle outcome as a line, and a dashed line for spending $10,000 more a year." aria-describedby="key sp-hint"></canvas>
+        <canvas id="c" role="img" aria-label="The plan's portfolio from age 68 to 100 across every market stretch since 1926: a shaded range, the middle outcome as a line, and a dashed line for spending the most that lasts through every stretch." aria-describedby="key sp-hint"></canvas>
       </div>
-      <p class="key" id="key">Lighter band: the worst tenth to the best tenth of outcomes. Darker band: the middle half. Solid line: the middle outcome. Dashed line: the same plan spending $10,000 more a year.</p>
-      <p class="dash-key">The dashed line is the same plan spending $10,000 more a year.</p>
+      <p class="key" id="key">Lighter band: the worst tenth to the best tenth of outcomes. Darker band: the middle half. Solid line: the middle outcome at the spending you set below. Dashed line: the middle outcome at <span class="maxk">$74,000</span>, the most that lasts through every stretch.</p>
+      <p class="dash-key">Solid line: the spending you set below. Dashed line: spending <span class="maxk">$74,000</span>, the most that lasts through every stretch.</p>
       <p class="method">In today's dollars. US stocks and 10-year Treasuries, every starting year since 1926.</p>
       <div class="control">
-        <label for="sp">Total yearly spending</label>
-        <input id="sp" type="range" min="40000" max="100000" step="2000" value="56000" aria-describedby="sp-hint">
-        <div class="hint" id="sp-hint">An example: a retired couple, 68 and 66, with $800,000 saved, $42,000 a year of Social Security between them, and the house paid off. They spend $56,000 a year. Move the spending to see how much more they could live on.</div>
+        <label for="sp">What they spend: <output id="spv" for="sp">$48,000</output> a year</label>
+        <input id="sp" type="range" min="40000" max="100000" step="2000" value="48000" aria-describedby="sp-hint">
+        <div class="hint" id="sp-hint">They get $42,000 a year of Social Security between them, and the house is paid off. Move the spending to see what living on more would do.</div>
       </div>
     </figure>
   </section>
@@ -407,28 +410,37 @@
   var money = function (v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'k' : '$' + Math.round(v); };
   var full = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
 
+  var ACTUAL = 48000;   // what the example couple spends now
+  var spendAt = function (v) { return Object.assign({}, base, { spending: v - base.housing, lateSpending: v - base.housing }); };
+  // The most they could spend and still last through every stretch, to the nearest $1,000.
+  var maxSpend = 40000;
+  for (var m = 40000; m <= 120000; m += 1000) { if (runForState(spendAt(m)).failureCount === 0) maxSpend = m; else break; }
+  var rMax = runForState(spendAt(maxSpend));
+  document.getElementById('maxv').textContent = '$' + maxSpend.toLocaleString('en-US');
+  document.querySelectorAll('.maxk').forEach(function (el) { el.textContent = '$' + maxSpend.toLocaleString('en-US'); });
+
   var chart = null;
   function run(spending) {
-    var s = Object.assign({}, base, { spending: spending - base.housing, lateSpending: spending - base.housing });
-    var r = runForState(s);
+    var r = runForState(spendAt(spending));
     var p = r.percentiles;
-    // the same plan, spending $10,000 more a year: the dashed line
-    var r2 = runForState(Object.assign({}, base, { spending: spending + 10000 - base.housing, lateSpending: spending + 10000 - base.housing }));
-    var p2 = r2.percentiles;
+    // the dashed line: the most they could spend and still last through every stretch
+    var p2 = rMax.percentiles;
     var labels = p.map(function (x) { return x.age; });
-    document.getElementById('ok').textContent = r.successCount;
     document.getElementById('tot').textContent = r.totalPeriods;
     var last = p[p.length - 1];
     var v = document.getElementById('verdict');
     var live = document.getElementById('result-live');
-    var leftover = last.p50 > 0 ? ' In the middle outcome, <b>' + money(last.p50) + '</b> is still there at 100.' : '';
-    if (r.failureCount === 0) v.innerHTML = 'It lasts through every stretch, whichever year it starts in.' + leftover;
-    else if (r.failureCount === 1) v.innerHTML = 'Started in ' + r.failures[0].label.slice(0, 4) + ', it runs out at ' + r.failures[0].ranOutAge + '.' + leftover;
-    else if (r.successCount === 0) v.innerHTML = 'It runs out whichever year it starts in, half the time by age <b>' + r.medianRunOutAge + '</b>.';
-    else v.innerHTML = 'In ' + r.failureCount + ' of the ' + r.totalPeriods + ' stretches it runs out before 100, half of those by age <b>' + r.medianRunOutAge + '</b>.' + leftover;
+    var lead = spending === ACTUAL ? 'They spend ' + full(ACTUAL) + ' now.' : 'Spending ' + full(spending) + ' a year,';
+    var grows = last.p50 > base.portfolio;
+    var middle = grows ? 'their savings grow to <b>' + money(last.p50) + '</b> by 100' : '<b>' + money(last.p50) + '</b> is still there at 100';
+    var tail;
+    if (r.failureCount === 0) tail = spending === ACTUAL ? ' In the middle outcome, ' + middle + '.' : ' it lasts through every stretch, and in the middle outcome ' + middle + '.';
+    else if (r.successCount === 0) tail = ' it runs out whichever year it starts in, half the time by age <b>' + r.medianRunOutAge + '</b>.';
+    else tail = ' it runs out before 100 in ' + r.failureCount + ' of the ' + r.totalPeriods + ' stretches, half of those by age <b>' + r.medianRunOutAge + '</b>.';
+    v.innerHTML = lead + tail;
     // Screen readers hear the whole result once per change, not on every tick of the slider.
     clearTimeout(run.say);
-    run.say = setTimeout(function () { if (live) live.textContent = full(spending) + ' a year. Lasts to age 100 in ' + r.successCount + ' of ' + r.totalPeriods + ' stretches. ' + v.textContent; }, 600);
+    run.say = setTimeout(function () { if (live) live.textContent = v.textContent; }, 600);
 
     var data = {
       labels: labels,
@@ -465,11 +477,14 @@
       c.save();
       c.font = 'italic 14px ' + tok('--serif'); c.fillStyle = tok('--rust'); c.strokeStyle = tok('--rust'); c.lineWidth = 1.3; c.lineCap = 'round';
       // the band: point at the top edge of the shaded range around age 78
-      var i78 = labels.indexOf(78);
-      if (i78 > 0 && !narrow) {
-        var bx = px(78), by = ys.getPixelForValue(pr[0].data[i78]);
-        note(c, ['the lighter band runs from the', 'worst tenth to the best tenth,', 'the darker band is the middle half'], bx - 60, ys.top - 22, 'right');
-        arrow(c, bx - 56, ys.top - 6, bx, by - 3);
+      var i84 = labels.indexOf(84);
+      if (i84 > 0 && !narrow) {
+        var bx = px(84), by = ys.getPixelForValue(pr[0].data[i84]);
+        var bandLines = ['the lighter band runs from the', 'worst tenth to the best tenth,', 'the darker band is the middle half'];
+        var bw = Math.max.apply(null, bandLines.map(function (l) { return c.measureText(l).width; }));
+        var nx = Math.max(bx - 60, xs.left + bw + 8);   // right edge of the text, kept clear of the axis labels
+        note(c, bandLines, nx, ys.top - 22, 'right');
+        arrow(c, nx + 4, ys.top - 6, bx, by - 3);
       }
       // the median line, near the right end
       var i92 = labels.indexOf(92);
