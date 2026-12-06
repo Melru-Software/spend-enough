@@ -1144,9 +1144,7 @@
 <div id="tip-popup"></div>
 <script src="config.js"></script>
 <script src="checkout.js" defer></script>
-<script>/* Optional privacy-respecting analytics (Plausible/Fathom-style), only when config.js sets it. */
-(function(){var c=window.SPENDENOUGH_CONFIG||{};if(!c.analyticsScript)return;var s=document.createElement('script');s.defer=true;s.src=c.analyticsScript;if(c.analyticsSite){s.setAttribute('data-domain',c.analyticsSite);s.setAttribute('data-site',c.analyticsSite);}document.head.appendChild(s);})();
-window.track=function(n){try{if(window.plausible)window.plausible(n);else if(window.fathom&&window.fathom.trackEvent)window.fathom.trackEvent(n);}catch(e){}};</script>
+<script src="analytics.js"></script>
 <script src="engine.js"></script>
 <script src="paywall.js"></script>
 <script>
@@ -1461,7 +1459,7 @@ window.showUnlockModal = function(opts) {
   opts = opts || {};
   if (!opts.silent) track('hit_paywall');
   const buy = CONFIG.checkoutUrl
-    ? `<a class="btn-primary checkout-button" href="${CONFIG.checkoutUrl}" target="_blank" rel="noopener" onclick="track('clicked_checkout')" style="width:100%;justify-content:center;text-decoration:none">Get the full version &middot; ${CONFIG.price}</a>`
+    ? `<a class="btn-primary checkout-button" href="${CONFIG.checkoutUrl}" target="_blank" rel="noopener" style="width:100%;justify-content:center;text-decoration:none">Get the full version &middot; ${CONFIG.price}</a>`
     : `<button class="btn-primary" disabled style="width:100%;justify-content:center;opacity:0.6;cursor:default">Get the full version &middot; ${CONFIG.price} &middot; checkout opens soon</button>`;
   const keyAttr = opts.key && KEY_RE.test(opts.key) ? ` value="${opts.key}"` : '';
   const dis = opts.busy ? ' disabled' : '';
@@ -2180,6 +2178,7 @@ window.finishOnboarding = function() {
 };
 
 window.loadSample = function() {
+  track('tried_sample');
   state = JSON.parse(JSON.stringify(SAMPLE_STATE));
   activeView = 'dashboard';
   maxSpendStale = true; spendingLevelsStale = true;
@@ -2195,6 +2194,22 @@ function runPendingScenario() {
 }
 
 window.goToOnboarding = function() { activeView = 'onboarding'; render(); };
+
+// Counted once per page load: the first time someone types or picks anything in the setup
+// form. Paired with ran_model, it shows whether people start the form and where they stop.
+// Only the event name is sent, never what was typed.
+(function () {
+  var started = false;
+  function onSetupInput(e) {
+    if (started || !e.target || !e.target.closest || !e.target.closest('.onboarding')) return;
+    started = true;
+    track('started_setup');
+    document.removeEventListener('input', onSetupInput, true);
+    document.removeEventListener('change', onSetupInput, true);
+  }
+  document.addEventListener('input', onSetupInput, true);
+  document.addEventListener('change', onSetupInput, true);
+})();
 window.resetToDefaults = function() {
   if (confirm('Reset to your starting values?')) { state = withDefaults(baselineState); maxSpendStale = true; spendingLevelsStale = true; render(); }
 };

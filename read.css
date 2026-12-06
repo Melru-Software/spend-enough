@@ -123,3 +123,8 @@ main.page .body { max-width: 720px; margin: 0 auto; padding: 56px 24px 88px; }
 /* legal pages: many short sections, so the headings step down a size */
 main.legal h2 { font-size: 26px; margin-top: 40px; }
 main.legal p, main.legal li { font-size: 17px; }
+
+/* a button partway through a post */
+.mid-try { margin: 32px 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.mid-try .btn { margin-top: 0; }
+.mid-try span { color: var(--ink-mute); font-size: 15px; }
