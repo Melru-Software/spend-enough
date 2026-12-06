@@ -9,34 +9,46 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600;8..60,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
 <style>
   :root {
-    --bone: #f4efe6;
-    --bone-2: #ebe4d6;
-    --ink: #1a1814;
-    --ink-soft: #3d3830;
-    --ink-mute: #6b6356;
-    --ink-faint: #75695a;
-    --rust: #a04a28;
-    --rust-deep: #8a4226;
-    --moss: #5b6e3a;
-    --moss-deep: #3e4d28;
-    --gold: #7d6420;
-    --paper: #fbf8f1;
-    --line: #d4cab8;
-    --line-soft: #e2dac8;
+    /* Spend Enough poster palette, tuned for a working screen: light paper ground, navy ink. */
+    --night: #172c45;
+    --dusk: #213b59;
+    --ember: #e4572e;
+    --gold-ink: #f3a712;
+    --peach: #f7cf8d;
+    --haze: #8fb9b5;
+    --on-dark: #fff3dc;
+    --on-dark-soft: #c9d3dd;
+    --bone: #efe4cf;
+    --bone-2: #e7d9bf;
+    --ink: #172c45;
+    --ink-soft: #33465c;
+    --ink-mute: #4f5f72;
+    --ink-faint: #5d6b7c;
+    --rust: #b8431d;
+    --rust-deep: #8f3415;
+    --moss: #3f6e77;
+    --moss-deep: #2c5059;
+    --gold: #8a5f00;
+    --paper: #f6efe1;
+    --line: #d8c9ab;
+    --line-soft: #e6dac3;
     --danger: #a8331f;
     --danger-soft: #d8856f;
-    --shadow-sm: 0 1px 0 rgba(26,24,20,0.04), 0 1px 2px rgba(26,24,20,0.06);
-    --shadow-md: 0 2px 4px rgba(26,24,20,0.06), 0 8px 24px rgba(26,24,20,0.08);
+    --shadow-sm: 0 1px 0 rgba(23,44,69,0.04), 0 1px 2px rgba(23,44,69,0.06);
+    --shadow-md: 0 2px 4px rgba(23,44,69,0.06), 0 8px 24px rgba(23,44,69,0.08);
+    --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --sans: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
   }
+
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-family: var(--sans);
     background: var(--paper);
     color: var(--ink);
     font-size: 16px;
@@ -84,7 +96,7 @@
     background: var(--paper);
   }
   .logo {
-    font-family: 'Source Serif 4', serif;
+    font-family: var(--sans);
     font-size: 24px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -119,19 +131,19 @@
   /* ========== ONBOARDING ========== */
   .onboarding { max-width: 960px; margin: 0 auto; padding: 64px 40px; }
   .onboard-hero { margin-bottom: 48px; text-align: center; }
-  .onboard-title { font-family: 'Source Serif 4', serif; font-size: clamp(34px, 5vw, 52px); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; margin: 0 auto 22px; max-width: 14em; text-wrap: balance; }
+  .onboard-title { font-family: var(--sans); font-size: clamp(34px, 5vw, 52px); font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; margin: 0 auto 22px; max-width: 14em; text-wrap: balance; }
   .onboard-title em { font-style: italic; color: var(--rust); font-weight: 500; }
-  .onboard-sub { font-family: 'Source Serif 4', serif; font-size: 20px; color: var(--ink-soft); max-width: 30em; margin: 0 auto; line-height: 1.5; }
+  .onboard-sub { font-family: var(--sans); font-size: 20px; color: var(--ink-soft); max-width: 30em; margin: 0 auto; line-height: 1.5; }
   .onboard-fine { font-size: 13px; color: var(--ink-faint); margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
   .onboard-fine a { color: var(--rust); }
   .onboard-step { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 32px; margin-bottom: 14px; box-shadow: var(--shadow-sm); max-width: 680px; margin-left: auto; margin-right: auto; }
-  .step-title { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .step-title { font-family: var(--sans); font-size: 24px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.01em; }
   .step-hint { color: var(--ink-mute); font-size: 14px; margin-bottom: 22px; }
   .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .field-grid.cols-1 { grid-template-columns: 1fr; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); font-weight: 600; }
-  .field input, .field select { background: var(--bone); border: 1px solid var(--line); padding: 11px 14px; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; color: var(--ink); border-radius: 2px; transition: border-color 0.15s ease; }
+  .field input, .field select { background: var(--bone); border: 1px solid var(--line); padding: 11px 14px; font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 15px; color: var(--ink); border-radius: 2px; transition: border-color 0.15s ease; }
   .field input:focus, .field select:focus { outline: none; border-color: var(--ink); }
   .field-hint { font-size: 14px; color: var(--ink-faint); }
   .field-hint .helper-trigger { background: none; border: none; color: var(--rust); cursor: pointer; font-size: 14px; text-decoration: underline; padding: 0; font-family: inherit; }
@@ -157,7 +169,7 @@
   .sidebar-sub { font-size: 14px; color: var(--ink-mute); margin-bottom: 12px; }
   .preset-btn { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bone); padding: 9px 11px; font-size: 14px; color: var(--ink-soft); margin-bottom: 5px; border-radius: 3px; font-family: inherit; cursor: pointer; transition: border-color 0.15s ease; }
   .preset-btn:hover { border-color: var(--rust); color: var(--ink); }
-  .preset-icon { color: var(--rust); font-style: italic; font-family: 'Source Serif 4', serif; margin-right: 5px; }
+  .preset-icon { color: var(--rust); font-style: italic; font-family: var(--sans); margin-right: 5px; }
   .toggle-group { display: flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
   .toggle-btn { flex: 1; padding: 7px 4px; font-size: 14px; text-align: center; border: none; cursor: pointer; font-family: inherit; background: var(--bone); color: var(--ink-mute); transition: all 0.12s ease; }
   .toggle-btn:hover { background: var(--bone-2); }
@@ -165,14 +177,14 @@
   .control { margin-bottom: 14px; }
   .control-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
   .control-label { color: var(--ink-soft); flex: 1; font-size: inherit; }
-  .control-value { font-size: 14px; font-weight: 500; color: var(--ink); font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .control-value { font-size: 14px; font-weight: 500; color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .control input[type=range] { width: 100%; height: 4px; -webkit-appearance: none; appearance: none; background: var(--line); border-radius: 2px; outline: none; }
   .control input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: var(--ink); border-radius: 50%; cursor: pointer; transition: background 0.12s; }
   .control input[type=range]::-webkit-slider-thumb:hover { background: var(--rust); }
   .control input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: var(--ink); border-radius: 50%; cursor: pointer; border: none; }
-  .control input[type=number] { width: 100%; background: var(--bone); border: 1px solid var(--line); padding: 7px 9px; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink); border-radius: 2px; }
+  .control input[type=number] { width: 100%; background: var(--bone); border: 1px solid var(--line); padding: 7px 9px; font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink); border-radius: 2px; }
   .control input[type=number]:focus { outline: none; border-color: var(--ink); }
-  .help-mark { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; min-width: 15px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-mute); font-size: 10px; font-style: italic; margin-left: 4px; cursor: help; font-family: 'Source Serif 4', serif; vertical-align: middle; overflow: hidden; box-sizing: border-box; }
+  .help-mark { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; min-width: 15px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-mute); font-size: 10px; font-style: italic; margin-left: 4px; cursor: help; font-family: var(--sans); vertical-align: middle; overflow: hidden; box-sizing: border-box; }
   #tip-popup { position: fixed; z-index: 9999; background: var(--ink); color: var(--paper); font-size: 13px; padding: 6px 10px; border-radius: 4px; max-width: 260px; line-height: 1.4; pointer-events: none; display: none; font-family: inherit; }
   .more-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 3px; background: var(--bone); padding: 7px 10px; font-size: 14px; color: var(--ink-soft); font-family: inherit; cursor: pointer; font-weight: 600; }
   .more-toggle:hover { border-color: var(--ink-mute); color: var(--ink); }
@@ -183,7 +195,7 @@
   .checkbox-row label { font-size: 14px; color: var(--ink-soft); cursor: pointer; }
   .acct-grid { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
   .acct-grid label { font-size: 14px; color: var(--ink-soft); }
-  .acct-grid input { width: 110px; background: var(--bone); border: 1px solid var(--line); padding: 6px 8px; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink); border-radius: 2px; text-align: right; }
+  .acct-grid input { width: 110px; background: var(--bone); border: 1px solid var(--line); padding: 6px 8px; font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink); border-radius: 2px; text-align: right; }
 
   /* ========== MAIN ========== */
   .main { grid-area: main; padding: 24px 32px; overflow-y: auto; max-width: 1100px; }
@@ -199,11 +211,11 @@
   .verdict-notes { margin: 0 4px 22px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
   .verdict-notes p { margin-bottom: 8px; }
   .verdict-notes .verdict-caveat { margin-top: 0; }
-  .verdict-head { font-family: 'Source Serif 4', serif; font-size: 26px; font-weight: 400; color: var(--ink); line-height: 1.25; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .verdict-head { font-family: var(--sans); font-size: 26px; font-weight: 400; color: var(--ink); line-height: 1.25; margin-bottom: 10px; letter-spacing: -0.01em; }
   .verdict-body { font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
   .verdict-caveat { font-size: 14px; color: var(--ink-faint); margin-top: 10px; font-style: italic; }
-  .verdict-wedge { margin-top: 10px; padding: 12px 16px; background: rgba(184,92,56,0.06); border-left: 3px solid var(--rust); border-radius: 0 4px 4px 0; font-size: 15px; color: var(--ink); line-height: 1.5; }
-  .verdict-wedge .wedge-amount { font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--rust); font-size: 16px; }
+  .verdict-wedge { margin-top: 10px; padding: 12px 16px; background: rgba(184,67,29,0.06); border-left: 3px solid var(--rust); border-radius: 0 4px 4px 0; font-size: 15px; color: var(--ink); line-height: 1.5; }
+  .verdict-wedge .wedge-amount { font-family: var(--sans); font-variant-numeric: tabular-nums; font-weight: 500; color: var(--rust); font-size: 16px; }
   .verdict-wedge .wedge-sub { font-size: 14px; color: var(--ink-mute); margin-top: 4px; }
 
   .toggle-btn.locked { opacity: 0.7; }
@@ -213,7 +225,7 @@
   .link-btn { background: none; border: none; color: var(--rust); cursor: pointer; font-family: inherit; font-size: inherit; text-decoration: underline; padding: 0; min-height: 0; line-height: inherit; vertical-align: baseline; }
   .locked-preview { border: none; padding: 0; margin: 0; min-width: 0; opacity: 0.5; pointer-events: none; }
   .unlock-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
-  .unlock-input-row input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; background: var(--paper); }
+  .unlock-input-row input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 14px; background: var(--paper); }
   .unlock-input-row button { padding: 10px 16px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 3px; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
   .unlock-input-row button:hover { border-color: var(--ink); background: var(--bone); }
   .unlock-input-row button:disabled { opacity: 0.55; cursor: default; }
@@ -221,8 +233,8 @@
   /* Free and full comparison (unlock modal) */
   .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
   .compare-col { border: 1px solid var(--line); border-radius: 5px; padding: 14px 16px; background: var(--bone); min-width: 0; }
-  .compare-col.pro { border-color: var(--rust); background: rgba(184,92,56,0.05); }
-  .compare-head { font-family: 'Source Serif 4', serif; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .compare-col.pro { border-color: var(--rust); background: rgba(184,67,29,0.05); }
+  .compare-head { font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--ink); }
   .compare-col.pro .compare-head { color: var(--rust-deep); }
   .compare-sub { font-size: 14px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
   .compare-plus { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
@@ -239,7 +251,7 @@
   .modal ul li:before { content: "✓"; position: absolute; left: 0; color: var(--moss); font-weight: 600; }
 
   /* Sections */
-  .section-heading { font-family: 'Source Serif 4', serif; font-size: 18px; font-weight: 500; color: var(--ink); margin: 26px 0 4px; }
+  .section-heading { font-family: var(--sans); font-size: 18px; font-weight: 500; color: var(--ink); margin: 26px 0 4px; }
   .section-sub { font-size: 14px; color: var(--ink-mute); line-height: 1.5; margin-bottom: 14px; }
 
   /* Confidence bands */
@@ -247,7 +259,7 @@
   .band { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
   .band-label { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
   .band-sub { font-size: 14px; color: var(--ink-mute); margin-bottom: 8px; }
-  .band-value { font-size: 17px; font-weight: 600; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .band-value { font-size: 17px; font-weight: 600; font-family: var(--sans); font-variant-numeric: tabular-nums; }
   .band.warn .band-value { color: var(--danger); }
   .band.ok .band-value { color: var(--moss); }
   .band.neutral .band-value { color: var(--ink-soft); }
@@ -263,7 +275,7 @@
   .data-table td { padding: 8px 10px; border-bottom: 1px solid var(--line-soft); color: var(--ink-soft); }
   .data-table tr.current-row { background: var(--bone-2); }
   .data-table .tag-current { display: inline; background: none; color: var(--rust); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-left: 8px; padding: 0; vertical-align: baseline; white-space: nowrap; }
-  .data-table tr.current-row { background: rgba(160,74,40,0.05); }
+  .data-table tr.current-row { background: rgba(184,67,29,0.05); }
   .data-table tr.current-row td { border-bottom-color: var(--line); }
   .data-table .fail { color: var(--danger); font-weight: 600; }
   .data-table .clickable { cursor: pointer; }
@@ -276,7 +288,7 @@
   .scenario-card.failed { border-left: 3px solid var(--danger); }
   .scenario-card.survived { border-left: 3px solid var(--moss); }
   .scenario-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-  .scenario-years { font-size: 14px; color: var(--ink-mute); margin-bottom: 5px; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .scenario-years { font-size: 14px; color: var(--ink-mute); margin-bottom: 5px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
   .scenario-result { font-size: 14px; font-weight: 600; }
   .scenario-result.ok { color: var(--moss); }
   .scenario-result.fail { color: var(--danger); }
@@ -286,7 +298,7 @@
   /* Flexibility */
   .flex-box { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 16px 20px; margin-bottom: 10px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; text-align: center; }
   .flex-label { font-size: 14px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-  .flex-value { font-size: 18px; font-weight: 600; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .flex-value { font-size: 18px; font-weight: 600; font-family: var(--sans); font-variant-numeric: tabular-nums; }
   .flex-arrow { font-size: 20px; color: var(--rust); }
   .flex-note { font-size: 14px; color: var(--ink-mute); line-height: 1.5; margin-bottom: 18px; }
 
@@ -295,9 +307,9 @@
   .ss-card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 14px; text-align: center; cursor: pointer; transition: border-color 0.15s ease; }
   .ss-card:hover { border-color: var(--rust); }
   .ss-card.highlight { border: 2px solid var(--moss); }
-  .ss-age { font-family: 'Source Serif 4', serif; font-size: 26px; font-weight: 500; color: var(--ink); }
+  .ss-age { font-family: var(--sans); font-size: 26px; font-weight: 500; color: var(--ink); }
   .ss-label { font-size: 14px; color: var(--ink-mute); margin: 2px 0 8px; text-transform: uppercase; letter-spacing: 0.08em; }
-  .ss-benefit { font-size: 14px; color: var(--ink-soft); margin-bottom: 4px; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .ss-benefit { font-size: 14px; color: var(--ink-soft); margin-bottom: 4px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
   .ss-success { font-size: 14px; font-weight: 600; }
 
   /* Assumptions + resources */
@@ -308,7 +320,7 @@
   .faq-toggle-chevron { font-size: 14px; color: var(--ink-mute); }
   .faq-inner { padding: 8px 32px 32px; }
   .faq { max-width: 800px; margin: 0 auto; }
-  .faq-heading { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 500; color: var(--ink); margin-bottom: 18px; letter-spacing: -0.01em; }
+  .faq-heading { font-family: var(--sans); font-size: 22px; font-weight: 500; color: var(--ink); margin-bottom: 18px; letter-spacing: -0.01em; }
   .faq-item { border-top: 1px solid var(--line-soft); }
   .faq-item:last-child { border-bottom: 1px solid var(--line-soft); }
   .faq-item summary { font-size: 15px; font-weight: 600; color: var(--ink-soft); cursor: pointer; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; text-align: left; }
@@ -337,7 +349,7 @@
   .read-first-body p:last-child { margin-bottom: 0; }
   .asm-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
   .asm-label { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; padding-top: 3px; }
-  .asm-text strong { color: var(--ink); font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-weight: 500; }
+  .asm-text strong { color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; font-weight: 500; }
   /* Editable numbers inside sentences: look like the other numbers, with a dashed underline. */
   input.asm-input[type="number"], select.asm-select { font: inherit; font-size: 14px !important; font-weight: 600; color: var(--ink); background: transparent; border: none; border-bottom: 1px dashed var(--rust); border-radius: 0; padding: 0; margin: 0; height: auto; min-height: 0; line-height: inherit; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: none; -webkit-appearance: none; }
   input.asm-input[type="number"] { width: 4.5ch; text-align: left; }
@@ -347,7 +359,7 @@
   select.asm-select { cursor: pointer; padding-right: 0; }
   @media (max-width: 768px) { input.asm-input[type="number"], select.asm-select { font-size: 16px !important; } }
   .asm-slider { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 10px; max-width: 440px; font-size: 12px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.06em; }
-  .asm-slider output { grid-column: 1 / -1; font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+  .asm-slider output { grid-column: 1 / -1; font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--ink); text-transform: none; letter-spacing: 0; }
   input[type="range"].asm-range { width: 100%; height: 6px; margin: 0; background: var(--line); border-radius: 3px; -webkit-appearance: none; appearance: none; }
   input[type="range"].asm-range::-webkit-slider-runnable-track { height: 6px; background: var(--line); border-radius: 3px; }
   input[type="range"].asm-range::-moz-range-track { height: 6px; background: var(--line); border-radius: 3px; }
@@ -357,7 +369,7 @@
   .asm-sources a { color: var(--rust); }
   .teaser-row { margin: 4px 0 18px; }
   .wwit { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--moss); border-radius: 4px; padding: 14px 18px; margin: 0 0 18px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
-  .wwit .wwit-title { font-family: 'Source Serif 4', serif; font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+  .wwit .wwit-title { font-family: var(--sans); font-size: 18px; color: var(--ink); margin-bottom: 4px; }
   .wwit ul { margin: 6px 0 0 18px; }
   .wwit li { margin-bottom: 3px; }
   .wwit strong { color: var(--ink); font-weight: 600; }
@@ -417,11 +429,11 @@
   .saved-item button { background: none; border: none; color: var(--rust); cursor: pointer; font-size: 14px; font-family: inherit; }
 
   /* Modal */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(26,24,20,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 24px; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(23,44,69,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 24px; }
   .modal { background: var(--paper); border-radius: 6px; max-width: 600px; max-height: 80vh; overflow-y: auto; padding: 32px; box-shadow: var(--shadow-md); }
   .modal.modal-wide { max-width: 840px; width: 100%; max-height: 94vh; padding: 28px 32px; }
   .modal.modal-wide .compare-list li { padding: 5px 0 5px 18px; }
-  .modal h2 { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 500; margin-bottom: 16px; }
+  .modal h2 { font-family: var(--sans); font-size: 22px; font-weight: 500; margin-bottom: 16px; }
   .modal p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 12px; }
   .modal .modal-close { float: right; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--ink-mute); min-width: 44px; min-height: 44px; margin: -10px -12px 0 0; }
   /* Keyboard focus is visible on everything, whatever an older rule says. */
@@ -507,7 +519,7 @@
       border: 1px solid var(--line);
       border-radius: 3px;
       font-size: 14px;
-      font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums;
+      font-family: var(--sans); font-variant-numeric: tabular-nums;
       background: var(--paper);
       color: var(--ink);
       margin-top: 0;
@@ -515,7 +527,7 @@
     .mobile-input:focus {
       outline: none;
       border-color: var(--rust);
-      box-shadow: 0 0 0 2px rgba(184,92,56,0.1);
+      box-shadow: 0 0 0 2px rgba(184,67,29,0.1);
     }
     .resources-row { padding: 22px 20px 24px; order: 3; }
   }
@@ -653,7 +665,7 @@
   .onboard-step { background: transparent; border: none; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: 28px 0 8px; margin: 0 auto 8px; max-width: 680px; }
   .onboard-step:last-of-type { border-bottom: 1px solid var(--line); padding-bottom: 28px; }
   .step-title { font-size: 26px; font-weight: 400; letter-spacing: -0.015em; }
-  .step-hint { font-family: 'Source Serif 4', serif; font-size: 17px; color: var(--ink-mute); margin-bottom: 20px; }
+  .step-hint { font-family: var(--sans); font-size: 17px; color: var(--ink-mute); margin-bottom: 20px; }
   .field label { font-size: 12px; letter-spacing: 0.12em; font-weight: 600; color: var(--ink-mute); }
   .field input, .field select { background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 12px 14px; font-size: 16px; }
   .field-hint { font-size: 13.5px; }
@@ -663,10 +675,10 @@
   .main { padding: 28px 40px 40px; }
   .verdict { background: transparent; border: none; border-radius: 0; box-shadow: none; padding: 0 0 22px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
   .verdict-head { font-size: 34px; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px; }
-  .verdict-body { font-family: 'Source Serif 4', serif; font-size: 18px; line-height: 1.5; }
-  .verdict-wedge { background: transparent; border-left: 2px solid var(--rust); border-radius: 0; padding: 4px 0 4px 16px; margin-top: 16px; font-family: 'Source Serif 4', serif; font-size: 17px; }
-  .verdict-wedge .wedge-amount { font-family: 'Source Serif 4', serif; font-weight: 500; }
-  .verdict-wedge .wedge-sub { font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px; }
+  .verdict-body { font-family: var(--sans); font-size: 18px; line-height: 1.5; }
+  .verdict-wedge { background: transparent; border-left: 2px solid var(--rust); border-radius: 0; padding: 4px 0 4px 16px; margin-top: 16px; font-family: var(--sans); font-size: 17px; }
+  .verdict-wedge .wedge-amount { font-family: var(--sans); font-weight: 500; }
+  .verdict-wedge .wedge-sub { font-family: var(--sans); font-size: 14px; }
   .section-heading { font-size: 24px; font-weight: 400; letter-spacing: -0.015em; margin: 30px 0 4px; }
   .section-sub { font-size: 14.5px; }
   .chart-card { background: transparent; border: none; border-radius: 0; box-shadow: none; padding: 6px 0 0; }
@@ -675,12 +687,12 @@
   .bands { gap: 0; border-top: 1px solid var(--line); }
   .band { background: transparent; border: none; border-radius: 0; padding: 14px 18px 14px 0; }
   .band + .band { border-left: 1px solid var(--line-soft); padding-left: 18px; }
-  .band-value { font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 22px; }
+  .band-value { font-family: var(--sans); font-weight: 500; font-size: 22px; }
   .wwit { background: transparent; border: none; border-left: 2px solid var(--moss); border-radius: 0; padding: 4px 0 4px 16px; }
   .wwit .wwit-title { font-size: 20px; }
   .assumptions, .read-first, .deep { background: transparent; border: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; margin: 18px 0; }
   .assumptions + .read-first, .read-first + .assumptions, .read-first + .deep, .assumptions + .deep { border-top: none; margin-top: -18px; }
-  .assumptions summary, .read-first summary, .deep summary { padding: 16px 0; font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 18px; color: var(--ink); }
+  .assumptions summary, .read-first summary, .deep summary { padding: 16px 0; font-family: var(--sans); font-weight: 500; font-size: 18px; color: var(--ink); }
   .deep-body, .assumptions > div:not(summary), .read-first > div:not(summary) { padding-left: 0; padding-right: 0; }
   .scenario-card { box-shadow: none; }
   .data-table th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -689,11 +701,11 @@
   /* results: the sidebar */
   .sidebar { background: var(--bone); padding: 28px 32px; }
   .sidebar-heading { font-size: 12px; letter-spacing: 0.14em; font-weight: 600; color: var(--ink-mute); margin-bottom: 10px; }
-  .preset-btn { background: transparent; border: none; border-bottom: 1px solid var(--line-soft); border-radius: 0; padding: 10px 0; font-family: 'Source Serif 4', serif; font-size: 16px; color: var(--ink); }
+  .preset-btn { background: transparent; border: none; border-bottom: 1px solid var(--line-soft); border-radius: 0; padding: 10px 0; font-family: var(--sans); font-size: 16px; color: var(--ink); }
   .preset-btn:first-of-type { border-top: 1px solid var(--line-soft); }
   .preset-btn:last-of-type { border-bottom: none; } /* the section's own rule follows */
   .preset-btn:hover { color: var(--rust); background: transparent; }
-  .more-toggle { background: transparent; border: none; border-top: none; border-bottom: 1px solid var(--line-soft); border-radius: 0; padding: 10px 0; font-family: 'Source Serif 4', serif; font-size: 16px; }
+  .more-toggle { background: transparent; border: none; border-top: none; border-bottom: 1px solid var(--line-soft); border-radius: 0; padding: 10px 0; font-family: var(--sans); font-size: 16px; }
   .toggle-group { border-color: var(--line); border-radius: 3px; }
   .toggle-btn { background: transparent; }
   .toggle-btn.active { background: var(--ink); color: var(--paper); }
@@ -730,14 +742,14 @@
   .faq-inner { padding: 18px 0 0; }
   .faq { margin: 0 auto; max-width: 760px; }
   @media (max-width: 900px) { .foot-nav > a:nth-child(2) { margin-left: 0; } }
-  .faq-item summary { font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 17px; color: var(--ink); }
+  .faq-item summary { font-family: var(--sans); font-weight: 500; font-size: 17px; color: var(--ink); }
   .faq-body { font-size: 15px; color: var(--ink-soft); }
   .pro-status { margin-bottom: 14px; }
   .disclaimer-bar { font-size: 13.5px; color: var(--ink-mute); max-width: none; }
   @media (max-width: 768px) { .resources-row { padding: 20px 20px 36px !important; } }
 
   /* results: smaller pieces */
-  .event-line { font-family: 'Source Serif 4', serif; font-size: 15.5px; color: var(--ink-mute); line-height: 1.5; margin: 0 0 18px; max-width: none; }
+  .event-line { font-family: var(--sans); font-size: 15.5px; color: var(--ink-mute); line-height: 1.5; margin: 0 0 18px; max-width: none; }
   /* The box sits in its own sidebar section, whose rule already separates it; its own top and
      bottom lines doubled up with the neighbouring sections' rules. */
   .impact { margin: 0; padding: 0; font-size: 13px; color: var(--ink-mute); }
@@ -749,18 +761,18 @@
   .preset-btn { transition: color .15s ease, padding-left .15s ease; }
   .preset-btn:hover { padding-left: 6px; }
 
-  @keyframes verdict-changed { from { background: rgba(91,110,58,0.14); } to { background: transparent; } }
+  @keyframes verdict-changed { from { background: rgba(63,110,119,0.14); } to { background: transparent; } }
   .verdict.changed { animation: verdict-changed 1.2s ease-out; }
   .data-table .clickable { cursor: pointer; transition: background .12s ease; }
-  .data-table .clickable:hover { background: rgba(26,24,20,0.035); }
-  .data-table .clickable:active { background: rgba(160,74,40,0.10); }
+  .data-table .clickable:hover { background: rgba(23,44,69,0.035); }
+  .data-table .clickable:active { background: rgba(184,67,29,0.10); }
   @media (prefers-reduced-motion: reduce) { .verdict.changed { animation: none; } }
 
   /* sidebar forms: life events, save and compare */
   .ev-hint { font-size: 13px; color: var(--ink-faint); margin-bottom: 8px; line-height: 1.45; }
   .ev-list { border-top: 1px solid var(--line-soft); margin-bottom: 10px; }
   .ev-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 14px; }
-  .ev-name { font-family: 'Source Serif 4', serif; font-size: 15px; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ev-name { font-family: var(--sans); font-size: 15px; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ev-age { color: var(--ink-faint); }
   .ev-amt { font-variant-numeric: tabular-nums; font-weight: 600; }
   .ev-amt.in { color: var(--moss); } .ev-amt.out { color: var(--danger); }
@@ -777,7 +789,7 @@
   .ev-msg:empty { display: none; }
   .saved-list { margin-top: 12px; border-top: 1px solid var(--line-soft); }
   .saved-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
-  .saved-name { font-family: 'Source Serif 4', serif; font-size: 15px; color: var(--ink); }
+  .saved-name { font-family: var(--sans); font-size: 15px; color: var(--ink); }
   .saved-note { font-size: 12.5px; color: var(--ink-faint); margin: 2px 0 0; line-height: 1.4; }
   .saved-actions { display: flex; gap: 10px; flex-shrink: 0; }
   .saved-actions button { background: none; border: none; color: var(--rust); cursor: pointer; font-size: 13px; font-family: inherit; padding: 0; min-height: 0; }
@@ -785,8 +797,8 @@
 
   /* expandable sections: title on its own line, the hint under it */
   .assumptions summary, .read-first summary, .deep summary { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; position: relative; padding-right: 26px; }
-  .sum-title { font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 18px; color: var(--ink); flex: 1 1 auto; min-width: 0; }
-  .asm-hint { flex: 1 1 100%; margin-left: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 13.5px; color: var(--ink-mute); font-weight: 400; line-height: 1.4; }
+  .sum-title { font-family: var(--sans); font-weight: 500; font-size: 18px; color: var(--ink); flex: 1 1 auto; min-width: 0; }
+  .asm-hint { flex: 1 1 100%; margin-left: 0; font-family: var(--sans); font-size: 13.5px; color: var(--ink-mute); font-weight: 400; line-height: 1.4; }
   @media (min-width: 900px) { .sum-title { flex: 0 0 auto; } .asm-hint { flex: 1 1 auto; } }
   .more-toggle .sum-stack { display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 0; }
   .more-toggle .sum-stack .asm-hint { margin-left: 0; }
@@ -794,7 +806,7 @@
   .read-first:first-of-type, .assumptions:first-of-type { border-top: none; }
 
   /* the help mark and its tip */
-  .help-mark { border: none; background: var(--bone-2); color: var(--ink-mute); width: 16px; height: 16px; min-width: 16px; font-size: 11px; font-style: normal; font-weight: 600; font-family: 'Inter Tight', system-ui, sans-serif; transition: background .15s ease, color .15s ease; }
+  .help-mark { border: none; background: var(--bone-2); color: var(--ink-mute); width: 16px; height: 16px; min-width: 16px; font-size: 11px; font-style: normal; font-weight: 600; font-family: var(--sans); transition: background .15s ease, color .15s ease; }
   .help-mark:hover { background: var(--ink); color: var(--paper); }
   #tip-popup { background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.45; padding: 9px 12px; border-radius: 4px; max-width: 250px; box-shadow: var(--shadow-md); }
 
@@ -815,7 +827,7 @@
     background: var(--bone);
     border: 1px solid var(--line);
     border-radius: 3px;
-    box-shadow: inset 0 1px 2px rgba(26,24,20,0.07), inset 0 0 0 1px rgba(255,255,255,0.4);
+    box-shadow: inset 0 1px 2px rgba(23,44,69,0.07), inset 0 0 0 1px rgba(255,255,255,0.4);
     transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
   }
   .field input:focus, .field select:focus,
@@ -825,26 +837,26 @@
     outline: none;
     background: var(--paper);
     border-color: var(--ink);
-    box-shadow: inset 0 1px 2px rgba(26,24,20,0.05), 0 0 0 3px rgba(160,74,40,0.13);
+    box-shadow: inset 0 1px 2px rgba(23,44,69,0.05), 0 0 0 3px rgba(184,67,29,0.13);
   }
   .field select, .ev-form select, .save-form select { box-shadow: none; }
   /* money reads as money: tabular figures, right aligned, a touch heavier */
-  input.money { font-family: 'Inter Tight', system-ui, sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; text-align: right; font-weight: 500; letter-spacing: 0.01em; }
+  input.money { font-family: var(--sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; text-align: right; font-weight: 500; letter-spacing: 0.01em; }
   .acct-grid input { text-align: right; }
   /* the sidebar's own select boxes match the fields */
   .sidebar select { background: var(--bone); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; font: inherit; font-size: 14px; color: var(--ink); width: 100%; }
-  .sidebar select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(160,74,40,0.13); }
+  .sidebar select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(184,67,29,0.13); }
 
   /* ---- sidebar hierarchy ----
      Top-level groups (Your plan, Mode, Save and compare) keep the tracked label.
      Everything inside "More about you" is nested behind a rule with its own
      quieter heading, so it is obvious which settings belong to it. */
   .more-body { margin: 10px 0 0 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--line); }
-  .sub-heading { font-family: 'Source Serif 4', serif; font-size: 16px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; margin: 20px 0 8px; text-transform: none; }
+  .sub-heading { font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; margin: 20px 0 8px; text-transform: none; }
   .more-body > .sub-heading:first-child { margin-top: 2px; }
   .more-body .control { margin-bottom: 14px; }
   /* one label voice for every field in the sidebar */
-  .acct-grid label, .checkbox-row label, .ev-form label, .save-form label, .sidebar .field label { font-family: 'Inter Tight', system-ui, sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-mute); }
+  .acct-grid label, .checkbox-row label, .ev-form label, .save-form label, .sidebar .field label { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-mute); }
   .ev-form label, .save-form label { gap: 5px; }
   .sidebar select { font-size: 14px; }
   .more-body .ev-hint, .more-body .acct-total { font-size: 12.5px; color: var(--ink-faint); }
@@ -853,14 +865,14 @@
   .onboarding { max-width: 1060px; }
   .onboard-step { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; max-width: none; }
   .step-side { display: flex; gap: 10px; align-items: baseline; }
-  .step-num { font-family: 'Source Serif 4', serif; font-size: 15px; font-weight: 400; color: var(--rust); font-variant-numeric: tabular-nums; line-height: 1.5; flex-shrink: 0; }
+  .step-num { font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--rust); font-variant-numeric: tabular-nums; line-height: 1.5; flex-shrink: 0; }
   .step-title { font-size: 21px; line-height: 1.25; margin-bottom: 4px; }
   .step-hint { font-size: 15px; margin-bottom: 0; line-height: 1.45; }
   .onboard-step .field-grid { gap: 20px 18px; }
   .field.span-2 { grid-column: 1 / -1; }
   .partner-field[hidden], .housing-field[hidden], .mortgage-field[hidden] { display: none !important; }   /* .field is display:flex, which would otherwise win */
   /* Your plan: Money and Timeline groups, filled slider tracks, age steppers */
-  .plan-sub { font-family: 'Source Serif 4', serif; font-size: 16px; font-weight: 500; color: var(--ink); margin: 4px 0 10px; }
+  .plan-sub { font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--ink); margin: 4px 0 10px; }
   .control + .plan-sub { margin-top: 20px; }
   .control input[type=range] { height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--ink) 0, var(--ink) var(--pct, 0%), var(--line-soft) var(--pct, 0%), var(--line-soft) 100%); }
   .control input[type=range]::-webkit-slider-thumb { width: 13px; height: 13px; border: 2px solid var(--bone); box-sizing: border-box; }
@@ -870,7 +882,7 @@
   .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); overflow: hidden; flex: none; }
   .stepper .step-btn { width: 26px; height: 26px; border: none; background: none; color: var(--ink-mute); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; padding: 0; }
   .stepper .step-btn:hover { background: var(--bone-2); color: var(--ink); }
-  .stepper input[type=number] { width: 40px; height: 26px; margin: 0; padding: 0; text-align: center; border: none; border-left: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-radius: 0; background: transparent; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); -moz-appearance: textfield; appearance: textfield; }
+  .stepper input[type=number] { width: 40px; height: 26px; margin: 0; padding: 0; text-align: center; border: none; border-left: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); border-radius: 0; background: transparent; font-family: var(--sans); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); -moz-appearance: textfield; appearance: textfield; }
   .stepper input[type=number]:focus { outline: none; background: var(--bone); }
   .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   @media (max-width: 860px) {
@@ -905,12 +917,12 @@
   .blank-note { font-size: 14px; color: var(--ink-faint); margin-top: 14px; max-width: 70ch; line-height: 1.5; }
   /* Onboarding reads as questions a person is asking, not fields on a system. */
   .onboarding .step-title { font-size: 27px; }
-  .onboarding .step-hint { font-family: 'Source Serif 4', serif; font-size: 16px; line-height: 1.5; color: var(--ink-mute); }
+  .onboarding .step-hint { font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--ink-mute); }
   .onboarding .field label { font-size: 15px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ink); }
-  .onboarding .field input, .onboarding .field select { background: var(--bone); border: 1px solid #a89f90; border-radius: 4px; padding: 13px 14px; font-size: 16px; }
+  .onboarding .field input, .onboarding .field select { background: var(--bone); border: 1px solid #9aa3ae; border-radius: 4px; padding: 13px 14px; font-size: 16px; }
   .onboarding .field input::placeholder { color: var(--ink-faint); }
-  .onboarding .field-hint { font-family: 'Source Serif 4', serif; font-size: 15px; line-height: 1.45; color: var(--ink-mute); }
-  .onboarding .toggle-group { border-color: #a89f90; background: var(--bone); }
+  .onboarding .field-hint { font-family: var(--sans); font-size: 15px; line-height: 1.45; color: var(--ink-mute); }
+  .onboarding .toggle-group { border-color: #9aa3ae; background: var(--bone); }
   .onboarding .toggle-btn { font-size: 15px; padding: 10px 8px; background: var(--bone); }
   .onboarding .toggle-btn.active { background: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .onboard-step.done .step-num::after { animation: none; opacity: 1; transform: rotate(-45deg) scale(1); } }
@@ -949,7 +961,7 @@
       font-size: 14px; color: var(--ink-mute);
     }
     .mini-verdict[hidden] { display: none; }
-    .mini-count { font-family: 'Source Serif 4', serif; font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .mini-count { font-family: var(--sans); font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
     .mini-left { font-variant-numeric: tabular-nums; }
   }
 
@@ -1015,7 +1027,7 @@
   .btn-quiet:hover { border-color: var(--ink); background: var(--bone); }
   .btn-quiet:disabled { opacity: 0.55; cursor: default; }
   .mp-result { margin-top: 16px; }
-  .mp-answer { font-family: 'Source Serif 4', serif; font-size: 19px; color: var(--ink); line-height: 1.4; }
+  .mp-answer { font-family: var(--sans); font-size: 19px; color: var(--ink); line-height: 1.4; }
   .mp-hint { font-size: 13px; color: var(--ink-faint); margin-top: 10px; }
   .mp-warn { font-size: 15px; color: var(--danger); line-height: 1.5; }
   .field-hint.is-auto { color: var(--rust); }
@@ -1045,7 +1057,7 @@
 
     /* the two notes under the chart share one voice and sit together */
     .event-line, .chart-sub {
-      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-family: var(--sans);
       font-size: 13px; line-height: 1.5; color: var(--ink-faint);
       margin: 0; padding: 0;
     }
@@ -1054,7 +1066,7 @@
 
     /* the figure and what it means read as one thought */
     .verdict-wedge { margin: 0 0 4px; }
-    .verdict-notes { font-family: 'Source Serif 4', serif; font-size: 16px; color: var(--ink-soft); margin: 0 0 22px; line-height: 1.5; }
+    .verdict-notes { font-family: var(--sans); font-size: 16px; color: var(--ink-soft); margin: 0 0 22px; line-height: 1.5; }
     .verdict-notes p { margin: 0; }
     .verdict-head { margin-bottom: 8px; }
     .verdict-body { font-size: 16px; }
@@ -1075,6 +1087,55 @@
   /* .modal p sets 14px, so these need the same weight of selector to win */
   .modal .buy-fine, .modal .terms-line { font-size: 13px; }
   @media (max-width: 600px) { .modal { padding: 18px 16px; } }
+
+  /* ========== POSTER BRAND LAYER ==========
+     The homepage's silkscreen-poster identity carried into the working app: a navy header,
+     condensed poster lettering for headings and primary actions, Public Sans for everything
+     you read or type. Kept last so it wins over the earlier rules without rewriting them. */
+  ::selection { background: var(--gold-ink); color: var(--night); }
+  html { scrollbar-color: var(--moss) var(--bone); }
+  body { caret-color: var(--ember); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 2px; }
+
+  header { background: var(--night) !important; color: var(--on-dark); border-bottom: none !important; }
+  header .logo { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; align-items: center; gap: 10px; color: var(--on-dark) !important; }
+  header .logo-dot { width: 26px; height: 13px; border-radius: 13px 13px 0 0; background: var(--ember); box-shadow: 0 2px 0 var(--peach); transform: translateY(-1px); margin-right: 0; }
+  header .top-nav a { color: var(--on-dark-soft); }
+  header .top-nav a:hover { color: var(--on-dark); }
+  header .scenario-pill { background: transparent; color: var(--on-dark-soft); border-color: rgba(255,243,220,0.3); }
+  header .scenario-pill:hover { background: rgba(255,243,220,0.08); border-color: var(--on-dark); color: var(--on-dark); }
+  header .pro-pill { background: var(--peach) !important; border-color: var(--peach) !important; color: var(--night) !important; }
+  header .pro-pill:hover { background: var(--gold-ink) !important; border-color: var(--gold-ink) !important; color: var(--night) !important; }
+  header .paid-pill { background: var(--moss) !important; border-color: var(--haze) !important; color: var(--on-dark) !important; }
+  header .head-menu summary { color: var(--on-dark); }
+  header .head-menu-items { color: var(--ink); }
+
+  .onboard-title, .verdict-head, .step-title, .faq-heading, .modal h2 {
+    font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.02; text-wrap: balance;
+  }
+  .onboard-title { font-size: clamp(44px, 6vw, 76px); color: var(--ink); text-shadow: 2px 2px 0 rgba(228,87,46,0.55); }
+  .onboard-title em { font-style: normal; color: var(--rust); }
+  .verdict-head { font-size: clamp(30px, 3.4vw, 44px); }
+  .step-title { font-size: 30px; }
+  .faq-heading, .modal h2 { font-size: 30px; }
+
+  .btn-primary { background: var(--ember); color: #2a1208; font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; }
+  .btn-primary:hover { background: var(--gold-ink); color: var(--night); }
+  .btn-primary:disabled { background: var(--line); color: var(--ink-mute); }
+
+  input[type="range"] { accent-color: var(--ember); }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--moss); }
+
+  @media (max-width: 640px) {
+    .onboard-title { font-size: 40px; }
+    .verdict-head { font-size: 28px; }
+    .step-title { font-size: 26px; }
+  }
+  @media print {
+    .onboard-title, .verdict-head { text-shadow: none; }
+    .print-head .logo { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; align-items: center; gap: 8px; color: var(--night); }
+    .print-head .logo-dot { width: 20px; height: 10px; border-radius: 10px 10px 0 0; background: var(--ember); transform: none; margin-right: 0; }
+  }
 </style>
 <body>
 <div id="app"></div>
@@ -1517,20 +1578,20 @@ window.showPayoffModal = function(fromPreset) {
   const knownRate = state.mortgageRate > 0 ? +(state.mortgageRate * 100).toFixed(2) : 6.5;
   openModal(`
     <div style="max-width:380px">
-      <div style="font-size:16px;font-weight:700;margin-bottom:4px;font-family:'Source Serif 4',serif">Accelerated mortgage payoff</div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px;font-family:var(--sans)">Accelerated mortgage payoff</div>
       <p style="font-size:14px;color:var(--ink-mute);margin-bottom:16px">Tell it what is left on the mortgage and how fast you want it gone. It works out the new yearly payment, raises your mortgage payment to match until the payoff year, then the payment ends.</p>
       <div style="display:grid;gap:10px">
         <label style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft)">Remaining mortgage balance
           <input type="number" id="po_balance" placeholder="e.g. 280000" step="10000" min="0" value="${knownBalance}"
-            style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--bone)"/>
+            style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:var(--sans);font-variant-numeric:tabular-nums;background:var(--bone)"/>
         </label>
         <label style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft)">Interest rate (%)
           <input type="number" id="po_rate" placeholder="e.g. 6.5" step="0.1" min="0" max="20" value="${knownRate}"
-            style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--bone)"/>
+            style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:var(--sans);font-variant-numeric:tabular-nums;background:var(--bone)"/>
         </label>
         <label style="font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-soft)">Pay off in how many years?
           <input type="number" id="po_years" placeholder="e.g. 5" step="1" min="1" max="${currentYearsLeft - 1}" value="5"
-            style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--bone)"/>
+            style="display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:var(--sans);font-variant-numeric:tabular-nums;background:var(--bone)"/>
         </label>
       </div>
       <div id="po_preview" style="margin-top:12px;font-size:14px;color:var(--ink-mute);min-height:18px"></div>
@@ -1557,7 +1618,7 @@ function updatePayoffPreview() {
   if (balance <= 0) { el.textContent = ''; return; }
   const annual = calcAnnualMortgagePayment(balance, rate, years);
   const diff = annual - state.housing;
-  el.innerHTML = `New annual payment: <strong style="font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums">${fmtMoney(Math.round(annual/100)*100)}</strong>`
+  el.innerHTML = `New annual payment: <strong style="font-family:var(--sans);font-variant-numeric:tabular-nums">${fmtMoney(Math.round(annual/100)*100)}</strong>`
     + (diff > 0 ? ` <span style="color:var(--danger)">(+${fmtMoney(Math.round(diff/100)*100)}/yr for ${years} yrs)</span>` : '');
 }
 
@@ -1953,7 +2014,7 @@ function renderOnboarding() {
       <div class="step-actions">
         <button class="btn-primary" onclick="finishOnboarding()">See the picture <span>\u2192</span></button>
         <p class="blank-note">Blanks are fine. Social Security gets estimated from your income, blank spending makes the tool solve for what you could spend, and anything else blank counts as none. You can change all of it later.</p>
-        <p style="margin-top:12px;font-size:14px"><a onclick="loadSample()" style="color:var(--rust);cursor:pointer;font-family:'Source Serif 4',serif;font-style:italic">or see a sample \u2192</a></p>
+        <p style="margin-top:12px;font-size:14px"><a onclick="loadSample()" style="color:var(--rust);cursor:pointer;font-family:var(--sans);font-style:italic">or see a sample \u2192</a></p>
         <p class="onboard-fine">An educational planning tool, not financial advice. <a onclick="showFullDisclaimer()">Disclaimer</a></p>
       </div>
       <div class="validation-msg" id="ob_validation" role="alert"></div>
@@ -2279,7 +2340,7 @@ function renderDashboard() {
               <button class="toggle-btn cf-toggle ${cashflowMode==='breakdown'?'active':''}" data-mode="breakdown" onclick="setCashflowMode('breakdown')" style="padding:5px 12px;font-size:14px">Breakdown</button>
             </div>
           </div>
-          <div class="section-sub" id="cf-desc">${cashflowMode==='net' ? 'Green bars mean you\'re adding to the portfolio. Red means you\'re drawing from it. Shown for the median path.' : 'Income sources stacked against spending, for the median path. The gap is what comes from or goes to the portfolio.'}</div>
+          <div class="section-sub" id="cf-desc">${cashflowMode==='net' ? 'Blue bars mean you\'re adding to the portfolio. Orange means you\'re drawing from it. Shown for the median path.' : 'Income sources stacked against spending, for the median path. The gap is what comes from or goes to the portfolio.'}</div>
           <div class="chart-card"><div class="chart-wrap short"><canvas id="cashflowChart" role="img" aria-label="Cash flow by age for the median path" aria-describedby="cf-desc"></canvas></div></div>
           ${notFixed ? renderFlexibilityImpact() : ''}
           ${notFixed && state.yourSSAmount > 0 ? renderSSComparison() : ''}
@@ -2442,7 +2503,7 @@ function moreOptionsHTML() {
           ${Object.keys(STATE_CONFIG).sort((a, b) => STATE_CONFIG[a].name.localeCompare(STATE_CONFIG[b].name)).map(k => `<option value="${k}" ${state.stateCode===k?'selected':''}>${STATE_CONFIG[k].name}</option>`).join('')}
         </select>
       </div>
-      <div style="font-size:14px;color:var(--ink-mute);margin-top:8px">Estimated rate on wages: <strong style="font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums">${effRate}%</strong> &middot; in retirement: <strong style="font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums">${Math.round(retirementTaxRate(state)*100)}%</strong></div>
+      <div style="font-size:14px;color:var(--ink-mute);margin-top:8px">Estimated rate on wages: <strong style="font-family:var(--sans);font-variant-numeric:tabular-nums">${effRate}%</strong> &middot; in retirement: <strong style="font-family:var(--sans);font-variant-numeric:tabular-nums">${Math.round(retirementTaxRate(state)*100)}%</strong></div>
 
       <h3 class="sub-heading">Account types</h3>
       <div class="checkbox-row"><input type="checkbox" id="cb_accts" ${state.accountsEnabled?'checked':''} onchange="toggleAccounts(this.checked)"/><label for="cb_accts">Separate account types</label></div>
@@ -2930,24 +2991,24 @@ function renderFlexibilityImpact() {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">
       <button type="button" aria-pressed="${activeLeft}" onclick="update('guardrailsEnabled',false)" style="font:inherit;width:100%;background:var(--paper);border:${activeLeft?'2px solid var(--ink)':'1px solid var(--line)'};border-radius:4px;padding:${activeLeft?'19px':'20px'};cursor:pointer;text-align:center;transition:border-color 0.15s">
         <div style="font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:${activeLeft?'var(--ink)':'var(--ink-mute)'};margin-bottom:8px;font-weight:${activeLeft?'700':'500'}">Fixed spending</div>
-        <div style="font-size:28px;font-weight:600;font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)">${fmtShort(withoutFlex)}</div>
+        <div style="font-size:28px;font-weight:600;font-family:var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)">${fmtShort(withoutFlex)}</div>
         <div style="font-size:14px;color:var(--ink-faint);margin-top:4px">${isHist?'periods survived':'of simulations'}</div>
       </button>
       <button type="button" aria-pressed="${activeRight}" onclick="update('guardrailsEnabled',true)" style="font:inherit;width:100%;background:var(--paper);border:${activeRight?'2px solid var(--ink)':'1px solid var(--line)'};border-radius:4px;padding:${activeRight?'19px':'20px'};cursor:pointer;text-align:center;transition:border-color 0.15s">
         <div style="font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:${activeRight?'var(--ink)':'var(--ink-mute)'};margin-bottom:8px;font-weight:${activeRight?'700':'500'}">With flexibility</div>
-        <div style="font-size:28px;font-weight:600;font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:${improved?'var(--moss)':'var(--ink)'}">${fmtShort(withFlex)}</div>
+        <div style="font-size:28px;font-weight:600;font-family:var(--sans);font-variant-numeric:tabular-nums;color:${improved?'var(--moss)':'var(--ink)'}">${fmtShort(withFlex)}</div>
         <div style="font-size:14px;color:var(--ink-faint);margin-top:4px">${isHist?'periods survived':'of simulations'}</div>
         <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)">
           <div>
             <div style="font-size:14px;color:var(--ink-mute);margin-bottom:3px">Cut</div>
             <div style="display:inline-flex;align-items:baseline;gap:1px">
-              <input type="number" aria-label="Cut spending by, percent" min="0" max="50" step="5" value="${Math.round(state.guardrailCutPct*100)}" onclick="event.stopPropagation()" onchange="update('guardrailCutPct',+this.value/100)" style="width:42px;text-align:center;font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;background:var(--bone);border:1px solid var(--line);border-radius:3px;padding:4px 2px;color:var(--ink)"/><span style="font-size:14px;color:var(--ink-mute)">%</span>
+              <input type="number" aria-label="Cut spending by, percent" min="0" max="50" step="5" value="${Math.round(state.guardrailCutPct*100)}" onclick="event.stopPropagation()" onchange="update('guardrailCutPct',+this.value/100)" style="width:42px;text-align:center;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;background:var(--bone);border:1px solid var(--line);border-radius:3px;padding:4px 2px;color:var(--ink)"/><span style="font-size:14px;color:var(--ink-mute)">%</span>
             </div>
           </div>
           <div>
             <div style="font-size:14px;color:var(--ink-mute);margin-bottom:3px">Boost</div>
             <div style="display:inline-flex;align-items:baseline;gap:1px">
-              <input type="number" aria-label="Boost spending by, percent" min="0" max="50" step="5" value="${Math.round(state.guardrailBoostPct*100)}" onclick="event.stopPropagation()" onchange="update('guardrailBoostPct',+this.value/100)" style="width:42px;text-align:center;font-family:'Inter Tight',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;background:var(--bone);border:1px solid var(--line);border-radius:3px;padding:4px 2px;color:var(--ink)"/><span style="font-size:14px;color:var(--ink-mute)">%</span>
+              <input type="number" aria-label="Boost spending by, percent" min="0" max="50" step="5" value="${Math.round(state.guardrailBoostPct*100)}" onclick="event.stopPropagation()" onchange="update('guardrailBoostPct',+this.value/100)" style="width:42px;text-align:center;font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;background:var(--bone);border:1px solid var(--line);border-radius:3px;padding:4px 2px;color:var(--ink)"/><span style="font-size:14px;color:var(--ink-mute)">%</span>
             </div>
           </div>
         </div>
@@ -3205,20 +3266,20 @@ function drawMainChart(result, compare) {
   const fill = (data, color, alpha) => ({ data, borderColor: color, backgroundColor: alpha, borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0.1 });
   const datasets = [];
   if (result.mode !== 'fixed') {
-    datasets.push({ label: 'p90', data: p.map(x => x.p90), borderColor: 'transparent', backgroundColor: 'rgba(91,110,58,0.10)', pointRadius: 0, fill: '+1', tension: 0.1 });
+    datasets.push({ label: 'p90', data: p.map(x => x.p90), borderColor: 'transparent', backgroundColor: 'rgba(63,110,119,0.17)', pointRadius: 0, fill: '+1', tension: 0.1 });
     datasets.push({ label: 'p10', data: p.map(x => x.p10), borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0, fill: false, tension: 0.1 });
-    datasets.push({ label: 'p75', data: p.map(x => x.p75), borderColor: 'transparent', backgroundColor: 'rgba(91,110,58,0.16)', pointRadius: 0, fill: '+1', tension: 0.1 });
+    datasets.push({ label: 'p75', data: p.map(x => x.p75), borderColor: 'transparent', backgroundColor: 'rgba(63,110,119,0.30)', pointRadius: 0, fill: '+1', tension: 0.1 });
     datasets.push({ label: 'p25', data: p.map(x => x.p25), borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0, fill: false, tension: 0.1 });
   }
-  datasets.push(Object.assign(fill(p.map(x => x.p50), '#a04a28', 'transparent'), { label: 'Median', borderWidth: 2 }));
+  datasets.push(Object.assign(fill(p.map(x => x.p50), '#b8431d', 'transparent'), { label: 'Median', borderWidth: 2 }));
   // Side-by-side: the baseline's range as a faint rust band and its median as a dashed line.
   if (compare && compare.percentiles && compare.percentiles.length === p.length) {
     const cp = compare.percentiles;
     if (compare.mode !== 'fixed') {
-      datasets.push({ label: 'Baseline p90', data: cp.map(x => x.p90), borderColor: 'transparent', backgroundColor: 'rgba(160,74,40,0.09)', pointRadius: 0, fill: '+1', tension: 0.1 });
+      datasets.push({ label: 'Baseline p90', data: cp.map(x => x.p90), borderColor: 'transparent', backgroundColor: 'rgba(184,67,29,0.09)', pointRadius: 0, fill: '+1', tension: 0.1 });
       datasets.push({ label: 'Baseline p10', data: cp.map(x => x.p10), borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0, fill: false, tension: 0.1 });
     }
-    datasets.push({ label: 'Baseline median', data: cp.map(x => x.p50), borderColor: '#6b6356', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0.1 });
+    datasets.push({ label: 'Baseline median', data: cp.map(x => x.p50), borderColor: '#4f5f72', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0.1 });
   }
 
   // Key event ages for annotations
@@ -3237,7 +3298,7 @@ function drawMainChart(result, compare) {
   if (state.slowDownAge > state.age && state.lateSpending !== state.spending) events.push({ age: state.slowDownAge, label: state.lateSpending < state.spending ? 'Spending drops' : 'Spending rises' });
 
   // Chart.js plugin for vertical annotation lines
-  const EV_FONT = "italic 13px 'Source Serif 4', Georgia, serif";
+  const EV_FONT = "800 14px 'Big Shoulders Display', 'Arial Narrow', sans-serif";
   const EV_ROW_H = 15;
   // Stagger labels into rows so labels that share an age (or sit close together) stack
   // vertically instead of overlapping, and keep every label inside the canvas.
@@ -3282,7 +3343,7 @@ function drawMainChart(result, compare) {
       const { positioned } = layoutEventLabels(chart, idx => xScale.getPixelForValue(idx));
       positioned.forEach(ev => {
         ctx2.save();
-        ctx2.strokeStyle = '#d4cab8';
+        ctx2.strokeStyle = '#d8c9ab';
         ctx2.lineWidth = 1;
         ctx2.setLineDash([4, 3]);
         ctx2.beginPath();
@@ -3293,9 +3354,9 @@ function drawMainChart(result, compare) {
         ctx2.font = EV_FONT;
         ctx2.textAlign = 'center';
         // a halo in the card color keeps the note legible where it sits over the band
-        ctx2.lineJoin = 'round'; ctx2.lineWidth = 4; ctx2.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#fbf8f1';
+        ctx2.lineJoin = 'round'; ctx2.lineWidth = 4; ctx2.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#f6efe1';
         ctx2.strokeText(ev.label, ev.tx, yScale.top - 4 - ev.row * EV_ROW_H);
-        ctx2.fillStyle = '#a04a28';
+        ctx2.fillStyle = '#b8431d';
         ctx2.fillText(ev.label, ev.tx, yScale.top - 4 - ev.row * EV_ROW_H);
         ctx2.restore();
       });
@@ -3311,7 +3372,7 @@ function drawMainChart(result, compare) {
         const yScale = chart.scales.y;
         const ctx2 = chart.ctx;
         ctx2.save();
-        ctx2.strokeStyle = 'rgba(26,24,20,0.15)';
+        ctx2.strokeStyle = 'rgba(23,44,69,0.15)';
         ctx2.lineWidth = 1;
         ctx2.beginPath();
         ctx2.moveTo(x, yScale.top);
@@ -3364,8 +3425,8 @@ function drawMainChart(result, compare) {
         filter: (t) => ['Median','p10','p90','Baseline median'].includes(t.dataset.label)
       } },
       scales: {
-        x: { title: { display: true, text: 'Age', color: '#6b6356', font: { size: 11 } }, ticks: { color: '#75695a', maxTicksLimit: 10 }, grid: { color: 'rgba(212,202,184,0.4)' } },
-        y: { ticks: { color: '#75695a', callback: (v) => fmtMoneyShort(v) }, grid: { color: 'rgba(212,202,184,0.4)' } }
+        x: { title: { display: true, text: 'Age', color: '#4f5f72', font: { size: 11 } }, ticks: { color: '#5d6b7c', maxTicksLimit: 10 }, grid: { color: 'rgba(216,201,171,0.4)' } },
+        y: { ticks: { color: '#5d6b7c', callback: (v) => fmtMoneyShort(v) }, grid: { color: 'rgba(216,201,171,0.4)' } }
       }
     }
   });
@@ -3375,13 +3436,13 @@ let cashflowRows = null;
 function computeCashflowData(rows, mode) {
   if (mode === 'breakdown') {
     return {
-      d0: { data: rows.map(y => y.yourIncome + y.partnerIncome), bg: 'rgba(91,110,58,0.6)', label: 'Work income' },
-      d1: { data: rows.map(y => y.ssIncome), bg: 'rgba(201,164,73,0.7)', label: 'Social Security' },
-      d2: { data: rows.map(y => -(y.spending)), bg: 'rgba(184,92,56,0.5)', label: 'Spending' },
+      d0: { data: rows.map(y => y.yourIncome + y.partnerIncome), bg: 'rgba(63,110,119,0.6)', label: 'Work income' },
+      d1: { data: rows.map(y => y.ssIncome), bg: 'rgba(243,167,18,0.7)', label: 'Social Security' },
+      d2: { data: rows.map(y => -(y.spending)), bg: 'rgba(184,67,29,0.5)', label: 'Spending' },
       // A pension or other income gets its own band only when there is one; an empty
       // label keeps it out of the legend and the tooltip.
       d3: rows.some(y => y.otherIncome > 0)
-        ? { data: rows.map(y => y.otherIncome || 0), bg: 'rgba(84,120,138,0.7)', label: 'Pension or other income' }
+        ? { data: rows.map(y => y.otherIncome || 0), bg: 'rgba(23,44,69,0.75)', label: 'Pension or other income' }
         : { data: rows.map(() => 0), bg: 'transparent', label: '' },
     };
   }
@@ -3391,9 +3452,9 @@ function computeCashflowData(rows, mode) {
     return Math.round(gross - tax - y.spending);
   });
   return {
-    d0: { data: netData.map(v => Math.max(0, v)), bg: 'rgba(91,110,58,0.7)', label: 'Surplus' },
+    d0: { data: netData.map(v => Math.max(0, v)), bg: 'rgba(63,110,119,0.7)', label: 'Surplus' },
     d1: { data: netData.map(() => 0), bg: 'transparent', label: '' },
-    d2: { data: netData.map(v => Math.min(0, v)), bg: 'rgba(184,92,56,0.6)', label: 'Deficit' },
+    d2: { data: netData.map(v => Math.min(0, v)), bg: 'rgba(184,67,29,0.6)', label: 'Deficit' },
     d3: { data: netData.map(() => 0), bg: 'transparent', label: '' },
   };
 }
@@ -3440,7 +3501,7 @@ function drawCashflowChart(result) {
       animation: { duration: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700, easing: 'easeInOutQuart' },
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { display: cashflowMode === 'breakdown', labels: { color: '#6b6356', font: { size: 11 }, boxWidth: 10, padding: 12, filter: (item) => item.text !== '' } },
+        legend: { display: cashflowMode === 'breakdown', labels: { color: '#4f5f72', font: { size: 11 }, boxWidth: 10, padding: 12, filter: (item) => item.text !== '' } },
         tooltip: { mode: 'index', intersect: false, callbacks: {
           title: (t) => 'Age ' + t[0].label,
           label: (c) => {
@@ -3465,8 +3526,8 @@ function drawCashflowChart(result) {
         }
       },
       scales: {
-        x: { stacked: true, ticks: { color: '#75695a', maxTicksLimit: 10 }, grid: { display: false } },
-        y: { stacked: true, ticks: { color: '#75695a', callback: (v) => { const a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e6 ? '$'+(a/1e6).toFixed(0)+'M' : a >= 1e3 ? '$'+Math.round(a/1e3)+'k' : '$'+a); } }, grid: { color: 'rgba(212,202,184,0.4)' } }
+        x: { stacked: true, ticks: { color: '#5d6b7c', maxTicksLimit: 10 }, grid: { display: false } },
+        y: { stacked: true, ticks: { color: '#5d6b7c', callback: (v) => { const a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e6 ? '$'+(a/1e6).toFixed(0)+'M' : a >= 1e3 ? '$'+Math.round(a/1e3)+'k' : '$'+a); } }, grid: { color: 'rgba(216,201,171,0.4)' } }
       }
     }
   });
@@ -3570,7 +3631,7 @@ window.setCashflowMode = function(m) {
   });
   // Update description
   const desc = document.getElementById('cf-desc');
-  if (desc) desc.textContent = m === 'net' ? "Green bars mean you're adding to the portfolio. Red means you're drawing from it." : "Income sources stacked against spending. The gap is what comes from or goes to the portfolio.";
+  if (desc) desc.textContent = m === 'net' ? "Blue bars mean you're adding to the portfolio. Orange means you're drawing from it." : "Income sources stacked against spending. The gap is what comes from or goes to the portfolio.";
 };
 window.toggleMore = function() { showMoreOptions = !showMoreOptions; try { localStorage.setItem(MORE_KEY(), showMoreOptions ? 'open' : 'closed'); } catch (e) {} render(); };
 

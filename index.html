@@ -29,361 +29,413 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+  /* A silkscreen travel poster: flat inks, hard-edged sunset bands, no gradients. */
   :root {
-    --ground: #fbf8f1;
-    --ground-2: #f4efe6;
-    --ink: #1a1814;
-    --ink-soft: #3d3830;
-    --mute: #6b6356;
-    --faint: #776f61;
-    --line: #d4cab8;
-    --line-soft: #e6dfd0;
-    --rust: #a04a28;
-    --rust-soft: rgba(160,74,40,0.12);
-    --moss: #5b6e3a;
-    --band: rgba(91,110,58,0.16);
-    --band-2: rgba(91,110,58,0.30);
-    --gold: #7d6420;
-    --danger: #a8331f;
-    --grid: rgba(26,24,20,0.06);
-    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-    --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --night: #172c45;
+    --dusk: #213b59;
+    --dusk-2: #33405f;
+    --plum: #6a4562;
+    --rust: #b9503d;
+    --ember: #e4572e;
+    --gold: #f3a712;
+    --peach: #f7cf8d;
+    --haze: #8fb9b5;
+    --slate: #3f6e77;
+    --paper: #f3ead8;
+    --paper-2: #e9dcc2;
+    --ink: #172c45;
+    --ink-soft: #33465c;
+    --on-dark: #fff3dc;
+    --on-dark-soft: #c9d3dd;
+    --on-ember: #2a1208;
+    --line: rgba(23,44,69,0.18);
+    --line-dark: rgba(255,243,220,0.18);
+    --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --sans: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  [hidden] { display: none !important; } /* sections are display:grid, which would otherwise beat the hidden attribute */
-  body { background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
-  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
-
-  /* ---- header: one rule, nothing floating ---- */
-  .skip { position: absolute; left: -9999px; top: 8px; padding: 10px 14px; background: var(--ink); color: var(--ground); border-radius: 3px; z-index: 10; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scrollbar-color: var(--slate) var(--night); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--night); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--ember); }
+  ::selection { background: var(--gold); color: var(--night); }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+  .skip { position: absolute; left: -9999px; top: 8px; padding: 10px 14px; background: var(--gold); color: var(--night); z-index: 10; font-weight: 700; }
   .skip:focus { left: 12px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .top { display: flex; align-items: baseline; justify-content: space-between; padding: 26px 0 18px; border-bottom: 1px solid var(--line); }
-  .logo { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: baseline; gap: 7px; }
-  .logo i { width: 8px; height: 8px; border-radius: 50%; background: var(--rust); display: inline-block; transform: translateY(-2px); }
-  .top nav { display: flex; gap: 28px; font-size: 14px; }
-  .top nav a { text-decoration: none; color: var(--mute); white-space: nowrap; display: inline-block; padding: 11px 0; }
-  .top nav a:hover { color: var(--ink); }
-  .top nav a.strong { color: var(--ink); font-weight: 600; }
 
-  /* ---- hero: thesis on the left, the real chart on the right ---- */
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
-  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.8vw, 64px); line-height: 1.02; letter-spacing: -0.028em; text-wrap: balance; }
-  .sub { font-family: var(--serif); font-size: 21px; line-height: 1.5; color: var(--ink-soft); margin-top: 26px; max-width: 26em; }
-  .actions { display: flex; gap: 14px; align-items: center; margin-top: 30px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 3px; font-weight: 600; font-size: 15px; text-decoration: none; font-family: var(--sans); cursor: pointer; }
-  .btn-ink { background: var(--ink); color: var(--ground); border: 1px solid var(--ink); }
-  .btn-ink:hover { background: var(--rust); border-color: var(--rust); }
-  .btn-line { background: transparent; color: var(--ink); border: 1px solid var(--mute); }
-  .btn-line:hover { border-color: var(--ink); }
-  .fine { font-size: 14px; color: var(--faint); margin-top: 16px; }
-  .fine a { color: var(--rust); text-decoration: underline; text-underline-offset: 2px; }
-  .fine a:hover { text-decoration-thickness: 2px; }
+  /* Display lettering, printed slightly off register in a second ink */
+  h1, h2, .big, .plan h3, .modes b, .logo { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.005em; }
+  h1, h2 { text-wrap: balance; line-height: 0.95; }
 
-  .live { position: relative; }
-  .figure { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-  .figure { gap: 10px 18px; }
-  .figure .big { font-family: var(--serif); font-weight: 400; font-size: clamp(50px, 5.4vw, 76px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .figure .big output { font: inherit; }
-  .figure .big em { font-style: italic; font-weight: 400; font-size: 0.5em; color: var(--mute); letter-spacing: -0.01em; margin-left: 0.1em; }
-  .figure .cap { font-family: var(--serif); font-size: 19px; line-height: 1.35; color: var(--ink-soft); max-width: 36em; }
-  .figure .cap b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .verdict { font-family: var(--serif); font-size: 19px; line-height: 1.4; margin-top: 10px; min-height: 2.8em; }
-  @media (max-width: 520px) { .verdict { min-height: 4.2em; } }
-  .verdict b { font-weight: 500; color: var(--rust); }
-  .chartbox { position: relative; height: 360px; margin-top: 14px; }
-  .key { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 1095px) { .key { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; font-size: 14px; color: var(--mute); margin-top: 8px; line-height: 1.45; } .dash-key { display: none; } }
-  .dash-key { font-family: var(--serif); font-size: 15px; color: var(--mute); margin-top: 8px; }
-  .method { font-size: 14px; color: var(--faint); margin-top: 4px; }
-  .chartbox canvas { width: 100% !important; height: 100% !important; }
-  .note { position: absolute; font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.25; color: var(--rust); max-width: 12em; pointer-events: none; }
-  .note svg { position: absolute; overflow: visible; }
-  .note path { fill: none; stroke: var(--rust); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  .note polygon { fill: var(--rust); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; font-family: var(--display); font-weight: 800; font-size: 21px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 2px solid transparent; border-radius: 2px; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-sun { background: var(--ember); color: var(--on-ember); border-color: var(--ember); }
+  .btn-sun:hover { background: var(--gold); border-color: var(--gold); }
+  .btn-ghost { color: var(--on-dark); border-color: rgba(255,243,220,0.55); }
+  .btn-ghost:hover { border-color: var(--on-dark); background: rgba(255,243,220,0.08); }
+  .btn-ink { background: var(--night); color: var(--on-dark); border-color: var(--night); }
+  .btn-ink:hover { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
+  .btn-line { color: var(--ink); border-color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
 
-  .control { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: center; margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line-soft); font-size: 14px; }
-  .control label { color: var(--mute); white-space: nowrap; }
-  .control output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 5.5em; text-align: right; }
+  /* ---- header ---- */
+  .top { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; color: var(--on-dark); }
+  .logo { font-size: 28px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.02em; }
+  .logo svg { width: 30px; height: 18px; flex: none; }
+  .top nav { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 600; }
+  .top nav a { text-decoration: none; color: var(--on-dark-soft); padding: 12px 0; white-space: nowrap; }
+  .top nav a:hover { color: var(--on-dark); }
+  .top nav a.strong { color: var(--night); background: var(--peach); padding: 10px 16px; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; }
+  .top nav a.strong:hover { background: var(--gold); }
+
+  /* ---- hero: the poster ---- */
+  .poster { background: var(--night); color: var(--on-dark); }
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; padding-block: 12px 20px; }
+  h1 { font-size: clamp(48px, 5.3vw, 80px); color: var(--on-dark); text-shadow: 3px 2px 0 rgba(228,87,46,0.75); }
+  h1 .sun { color: var(--peach); }
+  .sub { font-size: 19px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 18px; max-width: 34em; }
+  .sub b { color: var(--on-dark); font-weight: 600; }
+  .actions { display: flex; gap: 14px; align-items: center; margin-top: 24px; flex-wrap: wrap; }
+  .fine { font-size: 15px; color: var(--on-dark-soft); margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .fine span { display: inline-flex; align-items: center; gap: 7px; }
+  .fine svg { width: 15px; height: 15px; color: var(--peach); flex: none; }
+  .fine a { color: var(--peach); }
+
+  .readout { padding-bottom: 6px; }
+  .who { font-size: 15px; line-height: 1.45; color: var(--on-dark-soft); }
+  .lead-in { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-dark); margin-top: 12px; line-height: 1; }
+  .big { font-size: clamp(60px, 5.8vw, 92px); line-height: 0.9; color: var(--peach); font-variant-numeric: tabular-nums; margin-top: 6px; text-shadow: 3px 2px 0 rgba(63,110,119,0.9); }
+  .big small { display: block; font-size: max(24px, 0.32em); line-height: 1.1; color: var(--on-dark); letter-spacing: 0.04em; text-shadow: none; margin-top: 6px; }
+  .big.is-over { color: var(--ember); text-shadow: 3px 2px 0 rgba(23,44,69,0.9); }
+  .cap { font-size: 17px; line-height: 1.45; color: var(--on-dark-soft); margin-top: 12px; min-height: 4.35em; }
+  .control label output { color: var(--peach); font-variant-numeric: tabular-nums; margin-left: 6px; }
+  .control { margin-top: 10px; }
+  .control label { display: block; font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-soft); }
   input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; margin: 0; touch-action: pan-y; cursor: pointer; }
-  input[type=range]:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; border-radius: 3px; }
-  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #b9b0a0; border-radius: 2px; }
-  input[type=range]::-moz-range-track { height: 4px; background: #b9b0a0; border-radius: 2px; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: var(--ink); border: 3px solid var(--ground); box-shadow: 0 0 0 1px var(--line); }
-  input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 3px solid var(--ground); box-shadow: 0 0 0 1px var(--line); }
-  .control .hint { grid-column: 1 / -1; font-family: var(--serif); color: var(--mute); font-size: 15px; line-height: 1.5; margin-top: 2px; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(to right, var(--peach) var(--fill, 33%), rgba(255,243,220,0.25) var(--fill, 33%)); border-radius: 3px; }
+  input[type=range]::-moz-range-track { height: 6px; background: rgba(255,243,220,0.25); border-radius: 3px; }
+  input[type=range]::-moz-range-progress { height: 6px; background: var(--peach); border-radius: 3px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--ember); border: 4px solid var(--peach); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+  input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--ember); border: 4px solid var(--peach); box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+  .hint { font-size: 14px; line-height: 1.5; color: var(--on-dark-soft); }
 
-  /* ---- editorial sections: label in the margin, prose in the column ---- */
-  .sec { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  .sec:last-of-type { border-bottom: 1px solid var(--line); }
-  .label { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--rust); margin-bottom: 10px; }
-  .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 72px; align-items: start; }
-  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; max-width: 18em; }
-  .prose { max-width: 44em; font-family: var(--serif); font-size: 19px; line-height: 1.55; }
+  .ridges { position: relative; height: clamp(280px, 36vh, 380px); margin-top: 4px; }
+  .ridges canvas { width: 100% !important; height: 100% !important; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; padding: 14px 0 34px; font-size: 14px; color: var(--on-dark-soft); }
+  .legend i { display: inline-block; width: 22px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 1px; }
+  .legend .l-best { background: var(--haze); }
+  .legend .l-mid { background: var(--slate); box-shadow: inset 0 3px 0 var(--on-dark); }
+  .legend .l-worst { background: #0f2034; box-shadow: inset 0 0 0 1px rgba(255,243,220,0.35); }
+
+  /* ---- what if: a field of ember ---- */
+  .field-ember { background: var(--ember); color: var(--on-ember); }
+  .whatif { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; padding-block: 88px; align-items: start; }
+  .whatif h2 { font-size: clamp(44px, 5vw, 76px); color: var(--night); }
+  .whatif p { font-size: 18px; margin-top: 18px; max-width: 24em; color: var(--on-ember); }
+  .qs { list-style: none; border-top: 2px solid var(--night); }
+  .qs li { border-bottom: 2px solid var(--night); }
+  .qs a { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 4px; text-decoration: none; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.3; font-weight: 600; color: var(--on-ember); }
+  .qs a svg { width: 30px; height: 30px; flex: none; transition: transform .25s cubic-bezier(.16,1,.3,1); }
+  .qs a:hover { background: rgba(23,44,69,0.08); }
+  .qs a:hover svg { transform: translateX(6px); }
+  .qs .tag { display: block; font-size: 14px; font-weight: 400; margin-top: 4px; color: var(--on-ember); }
+
+  /* ---- paper sections ---- */
+  .field-paper { background: var(--paper); }
+  .field-paper-2 { background: var(--paper-2); }
+  .sec { padding-block: 96px; }
+  h2 { font-size: clamp(40px, 4.4vw, 66px); color: var(--ink); }
+  .lead { font-size: 20px; color: var(--ink-soft); margin-top: 20px; max-width: 38em; }
+
+  .shows { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; align-items: start; }
+  .points { list-style: none; }
+  .points li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 24px; padding: 26px 0; border-top: 2px solid var(--ink); }
+  .points li:last-child { border-bottom: 2px solid var(--ink); }
+  .points svg { width: 64px; height: 40px; }
+  .points h3 { font-size: 22px; line-height: 1.25; font-weight: 700; color: var(--ink); }
+  .points p { font-size: 17.5px; color: var(--ink-soft); margin-top: 6px; max-width: 40em; }
+
+  /* ---- founder: a night field, the photo printed in two inks ---- */
+  .field-night { background: var(--night); color: var(--on-dark); }
+  .field-night h2 { color: var(--on-dark); text-shadow: 3px 2px 0 rgba(228,87,46,0.7); }
+  .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; margin-top: 44px; align-items: start; }
+  .duotone { margin: 0; overflow: hidden; border-radius: 2px; }
+  .duotone img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; filter: url(#duo); }
+  .body p { font-size: 19px; line-height: 1.65; color: var(--on-dark-soft); max-width: 38em; }
+  .body p + p { margin-top: 20px; }
+  .by { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 24px; color: var(--peach) !important; }
+  .more a { color: var(--peach); font-weight: 600; }
+
+  /* ---- how it works ---- */
+  .how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 72px; align-items: start; }
+  .prose p { font-size: 18px; color: var(--ink-soft); max-width: 40em; }
   .prose p + p { margin-top: 16px; }
-  .prose p { color: var(--ink-soft); }
-  .lead { font-family: var(--serif); font-size: 20px; color: var(--ink-soft); margin-top: 12px; max-width: 40em; }
+  .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .modes div { padding: 18px 20px 18px 0; font-size: 15px; color: var(--ink-soft); }
+  .modes div + div { border-left: 2px solid var(--ink); padding-left: 20px; }
+  .modes b { display: block; font-size: 28px; color: var(--ink); line-height: 1; margin-bottom: 6px; }
+  .modes div:nth-child(1) b { color: var(--rust); }
 
-  .qs { list-style: none; margin-top: 0; max-width: 52em; }
-  .qs li { border-bottom: 1px solid var(--line-soft); }
-  .qs li:last-child { border-bottom: none; }   /* the section's own rule closes the list */
-  .qs a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 18px 0; text-decoration: none; font-family: var(--serif); font-size: clamp(21px, 2.2vw, 27px); line-height: 1.32; letter-spacing: -0.01em; }
-  .qs a:hover { color: var(--rust); }
+  /* ---- pricing ---- */
+  .plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: 44px; }
+  .plan { padding: 40px 44px 44px; }
+  .plan-free { background: var(--paper); border: 2px solid var(--ink); border-right: none; }
+  .plan-full { background: var(--night); color: var(--on-dark); border: 2px solid var(--night); }
+  .plan h3 { font-size: 46px; line-height: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .plan-full h3 span { color: var(--peach); font-variant-numeric: tabular-nums; }
+  .plan-free h3 span { color: var(--rust); }
+  .plan > p { font-size: 17px; margin-top: 12px; }
+  .plan ul { list-style: none; margin-top: 18px; font-size: 16.5px; line-height: 1.5; }
+  .plan li { padding: 10px 0 10px 28px; border-top: 1px solid var(--line); position: relative; }
+  .plan li::before { content: ''; position: absolute; left: 2px; top: 17px; width: 12px; height: 7px; border-left: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(-45deg); color: var(--rust); }
+  .plan-full li { border-top-color: var(--line-dark); color: var(--on-dark-soft); }
+  .plan-full li::before { color: var(--peach); }
+  .plan .btn { margin-top: 26px; }
+  .terms-line { font-size: 13px; margin-top: 10px; color: var(--on-dark-soft); }
+  .terms-line a { color: var(--peach); }
+  .have-it { font-size: 15px; line-height: 1.5; margin: 22px 0 10px; }
+  .refund { font-size: 15px; margin-top: 16px; color: var(--on-dark-soft); }
 
-  .three { display: flex; flex-direction: column; gap: 22px; max-width: 44em; }
-  .three h3 { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 6px; }
-  .three p { font-family: var(--serif); font-size: 17.5px; color: var(--ink-soft); line-height: 1.5; }
+  .limits { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 72px; align-items: start; }
+  .limits h2 { font-size: clamp(34px, 3.4vw, 50px); }
 
-  .photo { margin: 0; }
-  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; border-radius: 3px; }
-  .photo figcaption { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--mute); margin-top: 10px; }
-  .essay { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px 64px; margin-top: 24px; align-items: start; }
-  .essay .body { grid-column: 1; grid-row: 1; }
-  .essay .aside { grid-column: 2; grid-row: 1; }
-  .essay .body { font-family: var(--serif); font-size: 20px; line-height: 1.55; max-width: 44em; }
-  .essay .body p + p { margin-top: 18px; }
-  .essay .body p::first-letter { font-size: 1.05em; }
-  .aside { align-self: start; }
-  .more { margin-top: 20px; font-size: 15px; }
-  .more a { color: var(--rust); text-decoration: none; }
-  .more a:hover { text-decoration: underline; }
-  .by { font-family: var(--serif); color: var(--ink); font-size: 18px; margin-top: 22px; }
+  /* ---- close: the poster again ---- */
+  .close { position: relative; background: var(--night); color: var(--on-dark); text-align: center; overflow: hidden;
+    /* stepped sunset, hard edges like separate screens of ink */
+    background-image: linear-gradient(to bottom, var(--night) 0 30%, var(--dusk-2) 30% 42%, var(--plum) 42% 52%, var(--rust) 52% 61%, var(--ember) 61% 70%, var(--gold) 70% 79%, var(--peach) 79% 100%); }
+  .close .inner { position: relative; z-index: 1; padding-block: 104px 300px; }
+  .close h2 { color: var(--on-dark); font-size: clamp(48px, 6.4vw, 100px); max-width: 12em; margin: 0 auto; text-shadow: 3px 2px 0 rgba(228,87,46,0.75); }
+  .close .actions { justify-content: center; }
+  .close .fine { justify-content: center; color: var(--on-dark); }
+  .close .ridge-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 300px; display: block; }
 
-  .modes { display: flex; gap: 0; margin-top: 26px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); max-width: 52em; }
-  .modes div { flex: 1; padding: 14px 0; font-size: 14px; color: var(--mute); }
-  .modes div + div { border-left: 1px solid var(--line-soft); padding-left: 18px; }
-  .modes b { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; color: var(--ink); margin-bottom: 2px; }
-
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 30px; max-width: 72em; }
-  .plan { padding: 8px 40px 8px 0; }
-  .plan + .plan { border-left: 1px solid var(--line); padding-left: 40px; padding-right: 0; }
-  .plan h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .plan h3 span { font-family: var(--serif); font-size: 0.85em; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .plan p { font-family: var(--serif); font-size: 17.5px; color: var(--ink-soft); margin-top: 12px; line-height: 1.5; }
-  .plan ul { list-style: none; margin-top: 14px; font-family: var(--serif); font-size: 17.5px; line-height: 1.45; color: var(--ink-soft); }
-  .plan li { padding: 9px 0; border-top: 1px solid var(--line-soft); }
-  .plan li b { font-weight: 500; color: var(--ink); }
-  .plan .anchor { font-size: 13px; color: var(--faint); }
-  .plan .btn { margin-top: 18px; }
-  .plan .terms-line { font-size: 13px; color: var(--faint); margin-top: 8px; }
-  .plan .have-it { font-family: inherit; font-size: 14px; line-height: 1.5; color: var(--mute); margin: 18px 0 10px; }
-  .terms-line a { color: var(--mute); }
-  .plan .refund { font-size: 14px; color: var(--mute); margin-top: 14px; }
-
-  .isnt p { max-width: 44em; }
-
-  .close { padding: 64px 0 72px; border-bottom: 1px solid var(--line); }
-  .close h2 { font-size: clamp(34px, 4.2vw, 54px); max-width: 24em; line-height: 1.08; }
-  .close .actions { margin-top: 28px; }
-  .close .fine { margin-top: 14px; }
-
-  footer { padding: 28px 0 56px; font-size: 13px; color: var(--mute); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 64px; align-items: start; border-top: 1px solid var(--line); }
+  footer { background: var(--night); color: var(--on-dark-soft); font-size: 14px; }
+  footer .wrap { padding-block: 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 64px; align-items: start; }
   footer p { max-width: 60em; }
-  footer nav { display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end; margin-top: -10px; }
-  footer .copy { grid-column: 1; }
-  footer a { color: var(--ink-soft); text-decoration: none; display: inline-block; padding: 10px 0; }
+  footer nav { display: flex; gap: 22px; flex-wrap: wrap; justify-content: flex-end; margin-top: -10px; }
+  footer a { color: var(--on-dark); text-decoration: none; display: inline-block; padding: 10px 0; }
+  footer a:hover { color: var(--peach); }
 
-  @media (max-width: 900px) {
-    .wrap { padding: 0 20px; }
-    .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0; }
-    .sec { padding: 40px 0; }
-    .close { padding: 48px 0 56px; }
-    footer { grid-template-columns: 1fr; }
-    footer nav { justify-content: flex-start; }
-    .split { grid-template-columns: 1fr; gap: 20px; }
-    .essay { grid-template-columns: 1fr; gap: 24px; }
-    .essay .aside { grid-column: 1; grid-row: 1; }
-    .photo img { aspect-ratio: 16 / 10; }
-    .essay .body { grid-column: 1; grid-row: 2; }
+  @media (max-width: 1000px) {
+    .wrap { padding: 0 24px; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 16px; }
+    .whatif, .shows, .story, .how, .limits { grid-template-columns: 1fr; gap: 28px; }
+    .whatif { padding-block: 64px; }
+    .sec { padding-block: 68px; }
     .plans { grid-template-columns: 1fr; }
-    .plan + .plan { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 28px; margin-top: 20px; }
-    .plan h3 { justify-content: flex-start; gap: 14px; }
-    .plan { padding-right: 0; }
-    .chartbox { height: 280px; }
-    .note { font-size: 13.5px; }
+    .plan-free { border-right: 2px solid var(--ink); border-bottom: none; }
   }
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
     .top nav { gap: 16px; }
-    .top nav a:not(.strong) { display: none; } /* both are on the page and in the footer */
-    .qs a { flex-direction: column; gap: 4px; }
-    .control { grid-template-columns: 1fr; gap: 0; }
-    .modes { flex-direction: column; }
-    .modes div { padding: 12px 0; }
-    .modes div + div { border-left: none; border-top: 1px solid var(--line-soft); padding-left: 0; }
-    .sub { font-size: 19px; margin-top: 18px; }
-    .hero { padding: 28px 0 36px; }
-    .fine { margin-top: 12px; }
-    .figure .big { font-size: 44px; }
-    .figure .cap { font-size: 17px; }
-    input[type=range]::-webkit-slider-runnable-track { height: 6px; }
-    input[type=range]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; }
-    input[type=range]::-moz-range-thumb { width: 22px; height: 22px; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .qs a, .btn { transition: color .15s ease, background .15s ease, border-color .15s ease; }
+    .top nav a:not(.strong) { display: none; }
+    .logo { font-size: 24px; }
+    .sub { font-size: 18px; }
+    .actions .btn { flex: 1 1 auto; }
+    .ridges { height: 280px; }
+    .plan { padding: 28px 22px 32px; }
+    .plan h3 { font-size: 38px; }
+    .modes { grid-template-columns: 1fr; }
+    .modes div + div { border-left: none; border-top: 2px solid var(--ink); padding-left: 0; }
+    .points li { grid-template-columns: 1fr; gap: 10px; }
+    .close .inner { padding-block: 72px 220px; }
+    .close .ridge-art { height: 200px; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="poster">
 <header class="top wrap">
-  <a class="logo" href="/"><i></i>Spend Enough</a>
+  <a class="logo" href="/"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M3 17a12 12 0 0 1 24 0z" fill="#e4572e"/><path d="M0 17.25h30" stroke="#f7cf8d" stroke-width="1.5"/></svg>Spend Enough</a>
   <nav aria-label="Primary"><a href="/blog/">Blog</a><a href="#price">Pricing</a><a class="strong" href="app.html">Try it free</a></nav>
 </header>
+
 <main id="main">
-<div class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Are you spending enough for the life you want?</h1>
-      <p class="sub">Or holding back because the future feels unknowable? Make it a bit more known. Enter some numbers, move them around, and see where they lead.</p>
-      <div class="actions"><a class="btn btn-ink" href="app.html">Try it free</a><a class="btn btn-line" href="#how">How it works</a></div>
-      <p class="fine">Free to try. No account, nothing to link, your numbers stay on your device. <span id="hero-price"><a href="#price">The full version is $39</a> if you want to go deeper.</span></p>
-    </div>
-
-    <figure class="live" role="group" aria-label="A live example plan: yearly spending and the range of outcomes">
-      <div class="figure">
-        <div class="big"><output id="spv" for="sp">$86,000</output><em>a year</em></div>
-        <div class="cap">and this plan lasts to age 100 in <b><span id="ok">45</span> of <span id="tot">45</span></b> stretches of the market since 1926.</div>
-      </div>
-      <p class="verdict" id="verdict">It lasts through every stretch, whichever year it starts in. In the middle outcome, <b>$3.0M</b> is still there at 100.</p>
-      <p class="sr-only" id="result-live" aria-live="polite" aria-atomic="true"></p>
-      <div class="chartbox">
-        <canvas id="c" role="img" aria-label="The plan's portfolio from age 45 to 100 across every market stretch since 1926: a shaded range, the middle outcome as a line, and a dashed line for spending $10,000 more a year." aria-describedby="key sp-hint"></canvas>
-      </div>
-      <p class="key" id="key">Lighter band: the worst tenth to the best tenth of outcomes. Darker band: the middle half. Solid line: the middle outcome. Dashed line: the same plan spending $10,000 more a year.</p>
-      <p class="dash-key">The dashed line is the same plan spending $10,000 more a year.</p>
-      <p class="method">In today's dollars. US stocks and 10-year Treasuries, every starting year since 1926.</p>
-      <div class="control">
-        <label for="sp">Total yearly spending</label>
-        <input id="sp" type="range" min="66000" max="126000" step="2000" value="86000" aria-describedby="sp-hint">
-        <div class="hint" id="sp-hint">An example: a couple, 45 and 44, with $300,000 saved, $120,000 a year coming in between them, and a $2,000 a month mortgage they pay off at 62, the year they both retire. Move the spending to see a new chart.</div>
-      </div>
-    </figure>
-  </section>
-
-  <section class="sec" id="whatif">
-    <div class="split">
-      <div><div class="label">Scenarios</div><h2>What if…</h2></div>
-      <ul class="qs" role="list">
-        <li><a href="app.html?scenario=spendMore"><span class="q">What if we spend $10,000 more a year while the kids are small?</span></a></li>
-        <li><a href="app.html?scenario=careerBreak"><span class="q">What if I don't go back to work for two years?</span></a></li>
-        <li><a href="app.html?scenario=payoffHouse"><span class="q">What if we pay off the house instead of investing the money?</span></a></li>
-        <li><a href="app.html"><span class="q">What if I save everything and end up with more than I'll ever use?</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="split">
-      <div><div class="label">What it shows</div><h2>What you can afford to live on, and how sure you can be of it.</h2></div>
-      <div class="three">
-        <div><h3>How much you can spend.</h3><p>Most calculators ask what you'll spend and check whether it lasts. This one starts from what you have and finds the most you could spend each year and still make it to the end.</p></div>
-        <div><h3>Both versions of a decision.</h3><p>Take the two years off, or don't. Pay off the house, or invest the money. The chart shows both paths at the same time, and the gap between them is what the decision costs.</p></div>
-        <div><h3>A range of outcomes.</h3><p>Your plan runs through every stretch of the market since 1926, and through 500 simulated futures if you want them. A plan that lasts through 45 of 45 stretches is a different thing from one that lasts through 30, and you can see which one you have.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="why">
-    <div>
-      <div class="label">Why I built it</div>
-      <h2>If we don't save every spare dollar, are we still okay?</h2>
-      <div class="essay">
-        <div class="aside">
-          <figure class="photo">
-            <img src="founder.jpg" width="1159" height="647" loading="lazy" alt="A laptop open on a bed, next to a baby asleep on their front with a pacifier and a stuffed animal." />
-          </figure>
-        </div>
-        <div class="body">
-          <p>I've always been good at saving and bad at spending. Even when the numbers said we were fine, I didn't feel it. On maternity leave I wanted to know whether we could afford for me not to go back to work, and I couldn't find a tool that showed me in a way I understood, at a price I'd pay. So I built one. It told me we could live on one salary, but that stopping now would mean about ten more years of work at the end of my career to make up the lost income. I finally understood what the decision could cost. Then my husband got laid off. I put the new numbers in and realized there was no need to panic.</p>
-          <p>I was looking for a number that is safe in every future, but I learned there isn't one. What I got instead was the range, and how much each choice moves it. I chose to keep working. I work from home with my kid here, and we spend more on a nanny so I can. It gave me a way to look at a decision and see what it would do, and that has helped me let go of needing to over save out of fear. It is giving me the confidence to spend enough on our life today instead of saving all of it for later. I hope it can do the same for you.</p>
-          <p class="by">Hannah, the founder</p>
-          <p class="more"><a href="why.html">Read the whole story</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="split">
-      <div><div class="label">How it works</div><h2>It tests your plan against every market since 1926.</h2></div>
+  <section class="wrap" aria-labelledby="h1">
+    <div class="hero">
       <div>
+        <h1 id="h1">Are you spending enough for the <span class="sun">life you want?</span></h1>
+        <p class="sub">If you're good at saving and bad at spending, see what your money can actually do. <b>Put in what you have, try a decision, and watch it play out in every market since 1926.</b></p>
+        <div class="actions">
+          <a class="btn btn-sun" href="app.html">Try it free</a>
+          <a class="btn btn-ghost" href="#whatif">What could I try?</a>
+        </div>
+        <p class="fine">
+          <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No account</span>
+          <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing to link</span>
+          <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your numbers stay on your device</span>
+          <span id="hero-price"><a href="#price">Full version $39, once</a></span>
+        </p>
+      </div>
+
+      <figure class="readout" role="group" aria-label="A live example plan: yearly spending and the range of outcomes">
+        <p class="who">Example: a couple, 45 and 44, with $300,000 saved and $120,000 a year in pay</p>
+        <p class="lead-in" id="lead">They could spend</p>
+        <div class="big" id="bigline"><span id="head">$10,000</span><small id="headsub">more a year, and still be fine</small></div>
+        <p class="cap" id="cap">They spend $86,000 now, mortgage included. It lasts to 100 in all 45 market histories since 1926.</p>
+        <p class="sr-only" id="result-live" aria-live="polite" aria-atomic="true"></p>
+        <div class="control">
+          <label for="sp">Their yearly spending <output id="spv" for="sp">$86,000</output></label>
+          <input id="sp" type="range" min="66000" max="126000" step="2000" value="86000" aria-describedby="sp-hint">
+          <p class="hint" id="sp-hint">Includes a $2,000 a month mortgage. Spending drops when it's paid off at 62, the year they both retire, and again at 75.</p>
+        </div>
+      </figure>
+    </div>
+
+    <div class="ridges">
+      <canvas id="c" role="img" aria-label="The plan's money from age 45 to 100 across every starting year since 1926, drawn as three ridges: the best tenth of outcomes, the middle outcome, and the worst tenth. Money left is in today's dollars." aria-describedby="key sp-hint"></canvas>
+    </div>
+    <p class="legend" id="key">
+      <span><i class="l-best"></i>Best tenth of outcomes</span>
+      <span><i class="l-mid"></i>Middle outcome</span>
+      <span><i class="l-worst"></i>Worst tenth</span>
+    </p>
+  </section>
+</div>
+
+<div class="field-ember" id="whatif">
+  <section class="wrap whatif" aria-labelledby="h-whatif">
+    <div>
+      <h2 id="h-whatif">Start with the question you keep putting off.</h2>
+      <p>Each one opens the tool with that decision already set up. Change the numbers to yours.</p>
+    </div>
+    <ul class="qs" role="list">
+      <li><a href="app.html?scenario=spendMore"><span>What if we spend $10,000 more a year while the kids are small?<span class="tag">Spend more now</span></span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h20M17 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      <li><a href="app.html?scenario=careerBreak"><span>What if I don't go back to work for two years?<span class="tag">Career break</span></span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h20M17 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      <li><a href="app.html?scenario=payoffHouse"><span>What if we pay off the house instead of investing the money?<span class="tag">Pay off the mortgage</span></span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h20M17 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      <li><a href="app.html"><span>What if I save everything and end up with more than I'll ever use?<span class="tag">Start from your own numbers</span></span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h20M17 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+    </ul>
+  </section>
+</div>
+
+<div class="field-paper">
+  <section class="wrap sec shows" aria-labelledby="h-shows">
+    <h2 id="h-shows">How much you can spend, and how sure you can be.</h2>
+    <ul class="points" role="list">
+      <li>
+        <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 38h60" stroke="#172c45" stroke-width="2.5"/><path d="M8 38V20M20 38V12M32 38V6M44 38V14" stroke="#e4572e" stroke-width="7"/><path d="M52 4v34" stroke="#172c45" stroke-width="2.5" stroke-dasharray="4 3"/></svg>
+        <div><h3>The most you could spend</h3><p>Most calculators ask what you'll spend and check whether it lasts. This one starts from what you have and finds the most you could spend each year and still make it to the end.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 34C20 34 26 20 62 8" fill="none" stroke="#e4572e" stroke-width="4"/><path d="M2 34C24 34 34 30 62 26" fill="none" stroke="#172c45" stroke-width="4"/><circle cx="8" cy="34" r="4" fill="#172c45"/></svg>
+        <div><h3>Both versions of a decision</h3><p>Take the two years off, or don't. Pay off the house, or invest the money. The chart shows both paths at the same time, and the gap between them is what the decision costs.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 38L14 20 24 28 38 10 50 22 62 14V38z" fill="#8fb9b5"/><path d="M2 38L14 26 26 32 40 20 52 28 62 24V38z" fill="#3f6e77"/><path d="M2 38L16 32 30 36 44 30 62 34V38z" fill="#172c45"/></svg>
+        <div><h3>A range, not a promise</h3><p>Your plan runs through every stretch of the market since 1926, and through 500 simulated futures if you want them. A plan that lasts through 45 of 45 stretches is a different thing from one that lasts through 30, and you can see which one you have.</p></div>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<div class="field-night" id="why">
+  <section class="wrap sec" aria-labelledby="h-why">
+    <h2 id="h-why">If we don't save every spare dollar, are we still okay?</h2>
+    <div class="story">
+      <figure class="duotone">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.09 0.969"/><feFuncG type="table" tableValues="0.172 0.812"/><feFuncB type="table" tableValues="0.27 0.553"/></feComponentTransfer></filter></svg>
+        <img src="founder.jpg" width="1159" height="647" loading="lazy" alt="A laptop open on a bed, next to a baby asleep on their front with a pacifier and a stuffed animal." />
+      </figure>
+      <div class="body">
+        <p>I've always been good at saving and bad at spending. Even when the numbers said we were fine, I didn't feel it. On maternity leave I wanted to know whether we could afford for me not to go back to work, and I couldn't find a tool that showed me in a way I understood, at a price I'd pay. So I built one. It told me we could live on one salary, but that stopping now would mean about ten more years of work at the end of my career to make up the lost income. I finally understood what the decision could cost. Then my husband got laid off. I put the new numbers in and realized there was no need to panic.</p>
+        <p>I was looking for a number that is safe in every future, but I learned there isn't one. What I got instead was the range, and how much each choice moves it. I chose to keep working. I work from home with my kid here, and we spend more on a nanny so I can. It gave me a way to look at a decision and see what it would do, and that has helped me let go of needing to over save out of fear. It is giving me the confidence to spend enough on our life today instead of saving all of it for later. I hope it can do the same for you.</p>
+        <p class="by">Hannah, the founder</p>
+        <p class="more"><a href="why.html">Read the whole story</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="field-paper-2" id="how">
+  <section class="wrap sec how" aria-labelledby="h-how">
+    <h2 id="h-how">It tests your plan against every market since 1926.</h2>
+    <div>
       <div class="prose">
         <p>You enter what you have, what comes in, what goes out, and when you'd like to stop working. Every assumption behind the result can be changed, the stock and bond mix, fees, tax rates, and the spending guardrails included.</p>
         <p>The tool runs your numbers three ways. Historical mode replays your plan through every stretch of real US market returns since 1926, so you can see how it would have gone if you'd started in 1929, or 1966, or 2000. Simulated mode runs your plan through randomized futures, 500 unless you change it, with the average return and volatility of your mix, and you can change those too. Fixed mode uses one steady return every year, which is what most calculators do, so you can see the difference.</p>
       </div>
       <div class="modes"><div><b>Historical</b>every period, 1926 to 2025</div><div><b>Simulated</b>randomized futures, 500 by default</div><div><b>Fixed</b>one steady return</div></div>
-      </div>
     </div>
   </section>
-
-  <section class="sec" id="price">
-    <div>
-      <div class="label">Free and full</div>
-      <h2>Try it free. Pay once if you want to go deeper.</h2>
-      <p class="lead">There's no account to create and no subscription to remember to cancel. Your numbers are safe since nothing you type is sent anywhere.</p>
-      <div class="plans">
-        <div class="plan">
-          <h3>Free</h3>
-          <ul role="list">
-            <li>Historical mode, your plan run through every market period since 1926, with the chart and the historical analysis.</li>
-            <li>Your numbers, including spending later in life, a pension, and how long to plan for, and all seven what-if scenarios.</li>
-            <li>The spending explorer, which shows how that changes at each spending level.</li>
-            <li>The assumptions behind the result, open to change: stock and bond mix, fees, tax rates, and the guardrails.</li>
-          </ul>
-          <a class="btn btn-line" id="free-try" href="app.html">Try it free</a>
-          <p class="have-it" id="free-have" hidden>This browser already has the full version. To use your key on another device, choose <em>Deactivate this browser</em> at the bottom of the app first.</p>
-        </div>
-        <div class="plan">
-          <h3>Full version <span id="pro-price">$39</span></h3>
-          <p>Everything in Free, plus:</p>
-          <ul role="list">
-            <li>A printable one-page report, and the year-by-year table as a spreadsheet.</li>
-          <li>Simulated mode, which runs randomized futures, and Fixed mode, which uses one steady return.</li>
-            <li>The spending, retirement age, or savings that would get a plan over the line.</li>
-            <li>Two decisions side by side on one chart.</li>
-            <li>Up to 8 saved scenarios, with notes.</li>
-            <li>Five stress tests that start your plan in a known bad stretch, 1929 and 1966 among them.</li>
-            <li>Best and worst outcomes, spending flexibility, Social Security timing, and a cashflow chart.</li>
-            <li>Filing status, your state, and traditional, Roth, and taxable accounts with the order you draw from them.</li>
-            <li>Add one-time financial events like an inheritance or a large purchase.</li>
-            <li>Paying the mortgage off early, income growth, and the details of a pension or other income.</li>
-          </ul>
-          <a class="btn btn-ink checkout-button" id="pro-buy" href="app.html" target="_blank" rel="noopener" onclick="track('clicked_checkout')" hidden>Get the full version<span class="sr-only"> (opens in a new tab)</span></a>
-          <p class="terms-line" id="pro-terms" hidden>By purchasing you agree to the <a href="terms.html">Terms of Service</a>.</p>
-          <p class="refund">Not for you? Full refund within 14 days, no questions asked.</p>
-          <div id="pro-have" hidden><p class="have-it">You already have this. This browser is unlocked.</p><a class="btn btn-ink" href="app.html">Open the app</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec isnt" id="isnt">
-    <div class="split">
-      <div><div class="label">Limits</div><h2>What it leaves out.</h2></div>
-      <div class="prose">
-        <p>It's not advice and it's not a planner. It doesn't know your taxes beyond a rough estimate, and it doesn't know your life. It's a way to see the shape of the outcomes so you can have a better conversation, with yourself or with a professional.</p>
-        <p>It doesn't model healthcare costs before Medicare, required minimum distributions, or Roth conversions. If you're optimizing those, you want a subscription planner. If you want to get a sense of how different scenarios could play out, this is built for that.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="close">
-    <h2>Are you spending enough for the life you want?</h2>
-    <div class="actions"><a class="btn btn-ink" href="app.html">Try it free</a><a class="btn btn-line" href="#price">Pricing</a></div>
-    <p class="fine">No account, nothing to link, your numbers stay on your device.</p>
-  </section>
-
 </div>
+
+<div class="field-paper" id="price">
+  <section class="wrap sec" aria-labelledby="h-price">
+    <h2 id="h-price">Try it free. Pay once if you want to go deeper.</h2>
+    <p class="lead">There's no account to create and no subscription to remember to cancel. Your numbers are safe since nothing you type is sent anywhere.</p>
+    <div class="plans">
+      <div class="plan plan-free">
+        <h3>Free <span>$0</span></h3>
+        <ul role="list">
+          <li>Historical mode, your plan run through every market period since 1926, with the chart and the historical analysis.</li>
+          <li>Your numbers, including spending later in life, a pension, and how long to plan for, and all seven what-if scenarios.</li>
+          <li>The spending explorer, which shows how that changes at each spending level.</li>
+          <li>The assumptions behind the result, open to change: stock and bond mix, fees, tax rates, and the guardrails.</li>
+        </ul>
+        <a class="btn btn-line" id="free-try" href="app.html">Try it free</a>
+        <p class="have-it" id="free-have" hidden>This browser already has the full version. To use your key on another device, choose <em>Deactivate this browser</em> at the bottom of the app first.</p>
+      </div>
+      <div class="plan plan-full">
+        <h3>Full version <span id="pro-price">$39</span></h3>
+        <p>Everything in Free, plus:</p>
+        <ul role="list">
+          <li>A printable one-page report, and the year-by-year table as a spreadsheet.</li>
+          <li>Simulated mode, which runs randomized futures, and Fixed mode, which uses one steady return.</li>
+          <li>The spending, retirement age, or savings that would get a plan over the line.</li>
+          <li>Two decisions side by side on one chart.</li>
+          <li>Up to 8 saved scenarios, with notes.</li>
+          <li>Five stress tests that start your plan in a known bad stretch, 1929 and 1966 among them.</li>
+          <li>Best and worst outcomes, spending flexibility, Social Security timing, and a cashflow chart.</li>
+          <li>Filing status, your state, and traditional, Roth, and taxable accounts with the order you draw from them.</li>
+          <li>Add one-time financial events like an inheritance or a large purchase.</li>
+          <li>Paying the mortgage off early, income growth, and the details of a pension or other income.</li>
+        </ul>
+        <a class="btn btn-sun checkout-button" id="pro-buy" href="app.html" target="_blank" rel="noopener" onclick="track('clicked_checkout')" hidden>Get the full version<span class="sr-only"> (opens in a new tab)</span></a>
+        <p class="terms-line" id="pro-terms" hidden>By purchasing you agree to the <a href="terms.html">Terms of Service</a>.</p>
+        <p class="refund">Not for you? Full refund within 14 days, no questions asked.</p>
+        <div id="pro-have" hidden><p class="have-it">You already have this. This browser is unlocked.</p><a class="btn btn-sun" href="app.html">Open the app</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="field-paper-2" id="isnt">
+  <section class="wrap sec limits" aria-labelledby="h-isnt">
+    <h2 id="h-isnt">What it leaves out.</h2>
+    <div class="prose">
+      <p>It's not advice and it's not a planner. It doesn't know your taxes beyond a rough estimate, and it doesn't know your life. It's a way to see the shape of the outcomes so you can have a better conversation, with yourself or with a professional.</p>
+      <p>It doesn't model healthcare costs before Medicare, required minimum distributions, or Roth conversions. If you're optimizing those, you want a subscription planner. If you want to get a sense of how different scenarios could play out, this is built for that.</p>
+    </div>
+  </section>
+</div>
+
+<section class="close" aria-labelledby="h-close">
+  <div class="wrap inner">
+    <h2 id="h-close">Find out how much you can really spend.</h2>
+    <div class="actions"><a class="btn btn-sun" href="app.html">Try it free</a><a class="btn btn-ghost" href="#price">Pricing</a></div>
+    <p class="fine"><span>No account, nothing to link, your numbers stay on your device.</span></p>
+  </div>
+  <svg class="ridge-art" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150L120 96 230 140 360 70 470 120 610 40 730 110 860 60 990 128 1120 74 1250 118 1360 84 1440 104V300H0z" fill="#8fb9b5"/>
+    <path d="M0 200L140 150 270 196 400 136 540 186 690 120 820 178 960 132 1100 190 1230 146 1360 182 1440 160V300H0z" fill="#3f6e77"/>
+    <path d="M0 250L160 214 320 248 470 206 640 244 800 212 960 252 1120 218 1290 248 1440 224V300H0z" fill="#172c45"/>
+  </svg>
+</section>
 </main>
-<footer class="wrap">
-  <p>Educational modelling tool, not financial, tax, investment, or legal advice. Results are ranges under the assumptions shown. They are not predictions. Talk to a qualified professional before acting on them.</p>
-  <nav aria-label="Footer"><a href="why.html">Read the whole story</a><a href="/blog/">Blog</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="app.html">Try it free</a></nav>
-  <p class="copy">&copy; <span id="year">2026</span> Spend Enough. Every data source is cited in the app.</p>
+
+<footer>
+  <div class="wrap">
+    <p>Educational modelling tool, not financial, tax, investment, or legal advice. Results are ranges under the assumptions shown. They are not predictions. Talk to a qualified professional before acting on them.</p>
+    <nav aria-label="Footer"><a href="why.html">Read the whole story</a><a href="/blog/">Blog</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="app.html">Try it free</a></nav>
+    <p class="copy">&copy; <span id="year">2026</span> Spend Enough. Every data source is cited in the app.</p>
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
@@ -396,107 +448,152 @@
   var tok = function (n) { return css.getPropertyValue(n).trim(); };
   var money = function (v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'k' : '$' + Math.round(v); };
   var full = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Total yearly spending (mortgage included) as a plan. Spending from 75 on moves in
+  // proportion, the same way the app does it, so the two give the same answers.
+  var lateRatio = base.spending > 0 ? base.lateSpending / base.spending : 1;
+  function planFor(total) {
+    var living = total - base.housing;
+    return Object.assign({}, base, { spending: living, lateSpending: living * lateRatio });
+  }
+  // The most this couple can spend and still last to 100 in every starting year,
+  // to the nearest $1,000. Worked out once, from the same engine as the chart.
+  var maxSafe = (function () {
+    var lo = base.housing, hi = 400000;
+    while (hi - lo > 1000) {
+      var mid = Math.round((lo + hi) / 2000) * 1000;
+      var t = runForState(planFor(mid));
+      if (t.failureCount === 0) lo = mid; else hi = mid;
+    }
+    return lo;
+  })();
+
+  // The sunset, printed as hard-edged bands inside the plot area (top to bottom).
+  var BANDS = [[0, '--dusk'], [0.2, '--dusk-2'], [0.34, '--plum'], [0.46, '--rust'], [0.58, '--ember'], [0.72, '--gold'], [0.86, '--peach']];
 
   var chart = null;
   function run(spending) {
-    var s = Object.assign({}, base, { spending: spending - base.housing });
-    var r = runForState(s);
+    var r = runForState(planFor(spending));
     var p = r.percentiles;
-    // the same plan, spending $10,000 more a year: the dashed line
-    var r2 = runForState(Object.assign({}, base, { spending: spending + 10000 - base.housing }));
-    var p2 = r2.percentiles;
     var labels = p.map(function (x) { return x.age; });
-    document.getElementById('ok').textContent = r.successCount;
-    document.getElementById('tot').textContent = r.totalPeriods;
-    var last = p[p.length - 1];
-    var v = document.getElementById('verdict');
+    var N = r.totalPeriods, histories = ' market histories since 1926';
+    var lead = document.getElementById('lead'), head = document.getElementById('head'), sub = document.getElementById('headsub');
+    var bigline = document.getElementById('bigline'), cap = document.getElementById('cap');
     var live = document.getElementById('result-live');
-    var leftover = last.p50 > 0 ? ' In the middle outcome, <b>' + money(last.p50) + '</b> is still there at 100.' : '';
-    if (r.failureCount === 0) v.innerHTML = 'It lasts through every stretch, whichever year it starts in.' + leftover;
-    else if (r.failureCount === 1) v.innerHTML = 'Started in ' + r.failures[0].label.slice(0, 4) + ', it runs out at ' + r.failures[0].ranOutAge + '.' + leftover;
-    else if (r.successCount === 0) v.innerHTML = 'It runs out whichever year it starts in, half the time by age <b>' + r.medianRunOutAge + '</b>.';
-    else v.innerHTML = 'In ' + r.failureCount + ' of the ' + r.totalPeriods + ' stretches it runs out before 100, half of those by age <b>' + r.medianRunOutAge + '</b>.' + leftover;
+    var at = full(spending) + ' a year, mortgage included,';
+    var over = r.failureCount > 0;
+    bigline.classList.toggle('is-over', over);
+    // Lead with the headroom: how much more (or less) they could spend and still have
+    // the money last to 100 whichever year since 1926 they had started in.
+    if (!over && spending < maxSafe) {
+      lead.textContent = 'They could spend';
+      head.textContent = full(maxSafe - spending);
+      sub.textContent = 'more a year, and still be fine';
+      cap.textContent = 'They spend ' + full(spending) + ' now, mortgage included. It lasts to 100 in all ' + N + histories + '.';
+    } else if (!over) {
+      lead.textContent = 'They\u2019re spending about';
+      head.textContent = full(spending);
+      sub.textContent = 'a year, the most that lasts every time';
+      cap.textContent = 'Mortgage included. It lasts to 100 in all ' + N + histories + '. Any more and some of them run out.';
+    } else {
+      lead.textContent = 'They\u2019d need to spend';
+      head.textContent = full(spending - maxSafe);
+      sub.textContent = 'less a year to last every time';
+      if (r.successCount === 0) cap.textContent = 'At ' + at + ' it runs out before 100 in every one of the ' + N + histories + ', half the time by age ' + r.medianRunOutAge + '.';
+      else if (r.failureCount === 1) cap.textContent = 'At ' + at + ' it lasts to 100 in ' + r.successCount + ' of ' + N + histories + '. Starting in ' + r.failures[0].label.slice(0, 4) + ', it runs out at ' + r.failures[0].ranOutAge + '.';
+      else cap.textContent = 'At ' + at + ' it lasts to 100 in ' + r.successCount + ' of ' + N + histories + '. In the other ' + r.failureCount + ' it runs out, half of those by age ' + r.medianRunOutAge + '.';
+    }
     // Screen readers hear the whole result once per change, not on every tick of the slider.
     clearTimeout(run.say);
-    run.say = setTimeout(function () { if (live) live.textContent = full(spending) + ' a year. Lasts to age 100 in ' + r.successCount + ' of ' + r.totalPeriods + ' stretches. ' + v.textContent; }, 600);
+    run.say = setTimeout(function () { if (live) live.textContent = lead.textContent + ' ' + head.textContent + ' ' + sub.textContent + '. ' + cap.textContent; }, 600);
 
-    var data = {
-      labels: labels,
-      datasets: [
-        { data: p.map(function (x) { return x.p90; }), borderColor: 'transparent', backgroundColor: tok('--band'), pointRadius: 0, fill: '+1', tension: 0.15 },
-        { data: p.map(function (x) { return x.p10; }), borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0, fill: false, tension: 0.15 },
-        { data: p.map(function (x) { return x.p75; }), borderColor: 'transparent', backgroundColor: tok('--band-2'), pointRadius: 0, fill: '+1', tension: 0.15 },
-        { data: p.map(function (x) { return x.p25; }), borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0, fill: false, tension: 0.15 },
-        { data: p.map(function (x) { return x.p50; }), borderColor: tok('--rust'), borderWidth: 2, pointRadius: 0, fill: false, tension: 0.15 },
-        { data: p2.map(function (x) { return x.p50; }), borderColor: tok('--mute'), borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0, fill: false, tension: 0.15 }
-      ]
+    // Three ridges, far to near: the best tenth, the middle outcome, the worst tenth.
+    // Each is filled to the ground, so its crest is that outcome's money at each age.
+    var ridge = function (key, color, order, crest) {
+      return { data: p.map(function (x) { return Math.max(0, x[key]); }), backgroundColor: color, fill: 'origin', order: order,
+        borderColor: crest || 'transparent', borderWidth: crest ? 3 : 0, pointRadius: 0, tension: 0.3, cubicInterpolationMode: 'monotone' };
     };
-    if (chart) { chart.data = data; chart.update('none'); return; }
-    // Notes drawn from the data itself, so each arrow lands on the thing it names.
-    function arrow(c, x1, y1, x2, y2) {
-      var mx = (x1 + x2) / 2 + (y2 - y1) * 0.25, my = (y1 + y2) / 2 - (x2 - x1) * 0.25;
-      c.save(); c.lineWidth = 4; c.strokeStyle = tok('--ground'); c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke(); c.restore();
-      c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke();
-      var ang = Math.atan2(y2 - my, x2 - mx);
-      c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - 7 * Math.cos(ang - 0.45), y2 - 7 * Math.sin(ang - 0.45)); c.lineTo(x2 - 7 * Math.cos(ang + 0.45), y2 - 7 * Math.sin(ang + 0.45)); c.closePath(); c.fill();
-    }
-    // Text gets a halo in the page color so it stays legible over the shaded band.
-    function note(c, lines, x, y, align) {
-      c.textAlign = align;
-      c.save(); c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = tok('--ground');
-      lines.forEach(function (l, i) { c.strokeText(l, x, y + i * 16); });
-      c.restore();
-      lines.forEach(function (l, i) { c.fillText(l, x, y + i * 16); });
-    }
-    var mark = { id: 'mark', afterDraw: function (ch) {
-      var xs = ch.scales.x, ys = ch.scales.y, c = ch.ctx, pr = ch.data.datasets;
-      var px = function (age) { return xs.getPixelForValue(labels.indexOf(age)); };
-      var narrow = ch.width < 560;   // on a phone, the written key below the chart does the explaining
-      c.save();
-      c.font = 'italic 14px ' + tok('--serif'); c.fillStyle = tok('--rust'); c.strokeStyle = tok('--rust'); c.lineWidth = 1.3; c.lineCap = 'round';
-      // the dashed line at 62, with its note under the axis
-      var x62 = px(62);
-      if (x62 > 0) {
-        c.save(); c.strokeStyle = 'rgba(160,74,40,0.4)'; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(x62, ys.top); c.lineTo(x62, ys.bottom); c.stroke(); c.restore();
-        note(c, ['retire and pay off', 'the house at 62'], x62 + 46, ys.bottom - 34, 'left');
-        arrow(c, x62 + 42, ys.bottom - 30, x62 + 2, ys.bottom - 8);
+    var datasets = [
+      ridge('p10', '#0f2034', 1),
+      ridge('p50', tok('--slate'), 2, tok('--on-dark')),
+      ridge('p90', tok('--haze'), 3)
+    ];
+    if (chart) { chart.data.labels = labels; datasets.forEach(function (d, i) { chart.data.datasets[i].data = d.data; }); chart.update(); return; }
+
+    var poster = { id: 'poster',
+      beforeDatasetsDraw: function (ch) {
+        var a = ch.chartArea, c = ch.ctx, h = a.bottom - a.top;
+        c.save();
+        BANDS.forEach(function (b, i) {
+          var y0 = a.top + h * b[0], y1 = i + 1 < BANDS.length ? a.top + h * BANDS[i + 1][0] : a.bottom;
+          c.fillStyle = tok(b[1]); c.fillRect(a.left, Math.round(y0), a.right - a.left, Math.ceil(y1 - y0));
+        });
+        // one flat sun, half set behind the ridges
+        var sx = a.left + (a.right - a.left) * 0.74, sy = a.top + h * 0.66, sr = Math.min(h * 0.26, 110);
+        c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fillStyle = tok('--peach'); c.fill();
+        c.restore();
+      },
+      afterDatasetsDraw: function (ch) {
+        var xs = ch.scales.x, ys = ch.scales.y, c = ch.ctx, a = ch.chartArea, ds = ch.data.datasets, lab = ch.data.labels;
+        var px = function (age) { return xs.getPixelForValue(lab.indexOf(age)); };
+        var narrow = ch.width < 560;
+        c.save();
+        // retire at 62: a thin rule and a printed tag
+        var x62 = px(62);
+        if (x62 > a.left) {
+          c.strokeStyle = 'rgba(255,243,220,0.85)'; c.lineWidth = 1.5; c.setLineDash([4, 5]);
+          c.beginPath(); c.moveTo(x62, a.top + 34); c.lineTo(x62, a.bottom); c.stroke(); c.setLineDash([]);
+          var t = narrow ? 'RETIRE AT 62' : 'RETIRE + HOUSE PAID OFF AT 62';
+          c.font = '800 15px ' + tok('--display');
+          var tw = c.measureText(t).width + 18;
+          var tx = Math.min(x62 - tw / 2, a.right - tw);
+          c.fillStyle = tok('--night'); c.fillRect(tx, a.top + 8, tw, 26);
+          c.fillStyle = tok('--peach'); c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(t, tx + 9, a.top + 21.5);
+        }
+        // name the middle outcome where its crest is, late in life
+        var age = narrow ? 88 : 92, i = lab.indexOf(age);
+        if (i > 0) {
+          var mx = px(age), my = ys.getPixelForValue(ds[1].data[i]);
+          var label = 'MIDDLE OUTCOME ' + money(ds[1].data[i]);
+          c.font = '800 16px ' + tok('--display'); c.textAlign = 'right'; c.textBaseline = 'bottom';
+          var lw = c.measureText(label).width + 16, ly = Math.max(a.top + 44, my - 14);
+          c.fillStyle = tok('--night'); c.fillRect(mx - lw + 8, ly - 24, lw, 26);
+          c.fillStyle = tok('--on-dark'); c.fillText(label, mx, ly);
+        }
+        c.restore();
       }
-      // the band: point at the top edge of the shaded range around age 78
-      var i78 = labels.indexOf(78);
-      if (i78 > 0 && !narrow) {
-        var bx = px(78), by = ys.getPixelForValue(pr[0].data[i78]);
-        note(c, ['the lighter band runs from the', 'worst tenth to the best tenth,', 'the darker band is the middle half'], bx - 60, ys.top - 22, 'right');
-        arrow(c, bx - 56, ys.top - 6, bx, by - 3);
-      }
-      // the median line, near the right end
-      var i92 = labels.indexOf(92);
-      if (i92 > 0 && !narrow) {
-        var mx2 = px(92), my2 = ys.getPixelForValue(pr[4].data[i92]);
-        note(c, ['the middle outcome'], mx2 - 18, my2 - 40, 'right');
-        arrow(c, mx2 - 22, my2 - 34, mx2 - 2, my2 - 4);
-      }
-      c.restore();
-    } };
+    };
+
     chart = new Chart(document.getElementById('c'), {
-      type: 'line', data: data, plugins: [mark],
+      type: 'line', data: { labels: labels, datasets: datasets }, plugins: [poster],
       options: {
-        responsive: true, maintainAspectRatio: false, animation: false, resizeDelay: 200,
-        events: [],
-        layout: { padding: { top: window.innerWidth < 1096 ? 14 : 58, right: 8 } },
-        onResize: function (c, size) { var t = size.width < 560 ? 14 : 58; if (c.options.layout.padding.top !== t) { c.options.layout.padding.top = t; c.update('none'); } },
+        responsive: true, maintainAspectRatio: false, resizeDelay: 150, events: [],
+        animation: still ? false : { duration: 520, easing: 'easeOutExpo' },
+        transitions: { active: { animation: { duration: 0 } } },
+        layout: { padding: { top: 0, right: 0 } },
         plugins: { legend: { display: false }, tooltip: { enabled: false } },
         scales: {
-          x: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, autoSkip: false, callback: function (v, i) { var a = labels[i]; return [45, 50, 62, 70, 80, 90, 100].indexOf(a) >= 0 ? a : null; } }, border: { color: tok('--line') } },
-          y: { grid: { color: tok('--grid') }, ticks: { color: tok('--mute'), font: { family: tok('--sans'), size: 12 }, callback: function (v) { return money(v); }, maxTicksLimit: 6 }, border: { display: false }, beginAtZero: true }
+          x: { grid: { display: false }, border: { display: false },
+               ticks: { color: tok('--on-dark-soft'), font: { family: tok('--sans'), size: 13, weight: 600 }, autoSkip: false, maxRotation: 0,
+                        callback: function (val, i) { var a2 = labels[i], slim = this.chart.width < 560; return (slim ? [45, 62, 80, 100] : [45, 50, 62, 70, 80, 90, 100]).indexOf(a2) >= 0 ? (slim ? a2 : 'Age ' + a2) : null; } } },
+          y: { beginAtZero: true, grace: '8%', border: { display: false },
+               grid: { color: 'rgba(255,243,220,0.10)', drawTicks: false },
+               ticks: { color: tok('--on-dark-soft'), font: { family: tok('--sans'), size: 12 }, padding: 10, maxTicksLimit: 5, callback: function (val) { return money(val); } } }
         }
       }
     });
   }
+
   var sp = document.getElementById('sp'), out = document.getElementById('spv');
-  function valuetext() { sp.setAttribute('aria-valuetext', full(+sp.value) + ' a year'); }
-  sp.addEventListener('input', function () { out.textContent = full(+sp.value); valuetext(); run(+sp.value); });
-  out.textContent = full(+sp.value);
-  valuetext();
+  function paint() {
+    var f = (sp.value - sp.min) / (sp.max - sp.min) * 100;
+    sp.style.setProperty('--fill', f + '%');
+    sp.setAttribute('aria-valuetext', full(+sp.value) + ' a year');
+    out.textContent = full(+sp.value);
+  }
+  sp.addEventListener('input', function () { paint(); run(+sp.value); });
+  paint();
   run(+sp.value);
 })();
 </script>
@@ -517,7 +614,10 @@ window.track=function(n){try{if(window.plausible)window.plausible(n);else if(win
   }
 
   document.getElementById("year").textContent = String(new Date().getFullYear());
-  if (CFG.price) { var pp = document.getElementById("pro-price"); if (pp) pp.textContent = CFG.price; }
+  if (CFG.price) {
+    var pp = document.getElementById("pro-price"); if (pp) pp.textContent = CFG.price;
+    var hpl = document.querySelector("#hero-price a"); if (hpl) hpl.textContent = "Full version " + CFG.price + ", once";
+  }
   var buy = document.getElementById("pro-buy");
   if (buy && CFG.checkoutUrl) { buy.href = CFG.checkoutUrl; buy.hidden = false; var pt = document.getElementById("pro-terms"); if (pt) pt.hidden = false; }
 

@@ -3,3 +3,6 @@ docs/
 LAUNCH.md
 LAUNCH_LOG.md
 .DS_Store
+# Design-tool notes (product brief, direction contract): local only, the repo root is the published site.
+PRODUCT.md
+.impeccable/
