@@ -212,7 +212,7 @@
   .close h2 { color: var(--on-dark); font-size: clamp(48px, 6.4vw, 100px); max-width: 12em; margin: 0 auto; text-shadow: 3px 2px 0 rgba(228,87,46,0.75); }
   .close .actions { justify-content: center; }
   .close .fine { justify-content: center; color: var(--on-dark); }
-  .close .ridge-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 300px; display: block; }
+  .close .ridge-art { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 301px; display: block; }
 
   footer { background: var(--night); color: var(--on-dark-soft); font-size: 14px; }
   footer .wrap { padding-block: 32px 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 64px; align-items: start; }
@@ -229,6 +229,8 @@
     .sec { padding-block: 68px; }
     .plans { grid-template-columns: 1fr; }
     .plan-free { border-right: 2px solid var(--ink); border-bottom: none; }
+    footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 28px 44px; }
+    footer nav { justify-content: flex-start; gap: 0 22px; margin-top: 0; }
   }
   @media (max-width: 560px) {
     body { font-size: 17px; }
